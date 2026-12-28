@@ -43,9 +43,11 @@ module.exports = async (req, res) => {
 
   const { data: profile } = await callerClient
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name, contact_email, issued")
     .eq("id", userData.user.id)
     .single();
+  // Only accounts issued by Covara Global may send requests
+  if (!profile?.issued) return res.status(403).json({ error: "This account isn't authorised. Please contact Covara Global." });
 
   const body = req.body || {};
   const whatsapp = clip(body.whatsapp, MAX_LEN.whatsapp);
@@ -97,7 +99,7 @@ module.exports = async (req, res) => {
   const { error } = await admin.from("service_requests").insert({
     user_id: userData.user.id,
     name: profile?.full_name || "",
-    email: profile?.email || userData.user.email || "",
+    email: profile?.contact_email || "",
     whatsapp,
     message,
     plan_summary,
@@ -113,4 +115,3 @@ module.exports = async (req, res) => {
 
   return res.status(200).json({ ok: true });
 };
-

@@ -1140,51 +1140,103 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 420; letter-spacing: -0.015
 
 /* ============ COVARA AGENT ============ */
 .agent-fab {
-  position: fixed; bottom: 24px; right: 24px; width: 58px; height: 58px; border-radius: 999px;
+  position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; border-radius: 999px;
   background: linear-gradient(135deg, var(--gold), var(--gold-bright)); border: none;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .25s var(--ease);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 200;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.18);
+  transition: transform .3s var(--ease), box-shadow .3s;
 }
-.agent-fab:hover { transform: scale(1.08); }
+.agent-fab:hover { transform: translateY(-3px) scale(1.07); box-shadow: 0 16px 36px rgba(212,177,116,.4), inset 0 0 0 1px rgba(255,255,255,.25); }
+.agent-fab:hover svg { animation: agentWiggle .6s ease; }
 .agent-fab.hide { display: none; }
+.agent-fab-ring { position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--gold); animation: agentRing 2.4s ease-out infinite; pointer-events: none; }
+.agent-fab-badge { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; border-radius: 999px; background: #e5484d; color: #fff; font: 700 11px var(--sans); display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
+@keyframes agentRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes agentWiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
 .agent-phone {
-  position: fixed; bottom: 24px; right: 24px; width: 320px; max-width: calc(100vw - 32px); height: 560px;
-  max-height: calc(100vh - 100px); background: #0b0a08; border: 6px solid #0b0a08; border-radius: 40px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.5); z-index: 201; display: none; flex-direction: column; overflow: hidden;
+  position: fixed; bottom: 24px; right: 24px; width: 344px; max-width: calc(100vw - 32px); height: 620px;
+  max-height: calc(100vh - 48px); background: #0b0a08; border: 7px solid #0b0a08; border-radius: 46px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(212,177,116,.28), 0 0 70px rgba(212,177,116,.14);
+  z-index: 201; display: none; flex-direction: column; overflow: hidden; transform-origin: bottom right;
 }
-.agent-phone.open { display: flex; }
-.agent-statusbar {
-  background: #f7f3ec; padding: 10px 22px 4px; display: flex; align-items: center; justify-content: space-between;
-  position: relative;
-}
+.agent-phone.open { display: flex; animation: agentPop .5s cubic-bezier(.2,.9,.3,1.15); }
+@keyframes agentPop { from { opacity: 0; transform: translateY(26px) scale(.86); } to { opacity: 1; transform: none; } }
+
+.agent-statusbar { background: #f7f3ec; padding: 12px 26px 6px; display: flex; align-items: center; justify-content: space-between; position: relative; }
 .agent-time { font-family: var(--sans); font-weight: 700; font-size: 12px; color: #1a1712; }
-.agent-island {
-  position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px;
-  background: #0b0a08; border-radius: 999px;
-}
+.agent-island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; background: #0b0a08; border-radius: 999px; }
 .agent-battery { display: flex; align-items: center; gap: 4px; font-family: var(--sans); font-size: 10.5px; font-weight: 700; color: #1a1712; }
-.agent-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px 14px; background: #f7f3ec; border-bottom: 1px solid rgba(26,23,18,.1); }
-.agent-dot { width: 8px; height: 8px; border-radius: 999px; background: #3bb54a; box-shadow: 0 0 6px #3bb54a; }
+
+.agent-head { display: flex; align-items: center; gap: 11px; padding: 10px 16px 12px; background: #f7f3ec; border-bottom: 1px solid rgba(26,23,18,.08); }
+.agent-avatar { position: relative; width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(135deg,#1a1712,#0b0a08); color: var(--gold-bright); font: 600 18px var(--serif); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--gold); flex-shrink: 0; }
+.agent-avatar i { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 999px; background: #3bb54a; border: 2px solid #f7f3ec; animation: agentPulse 2s infinite; }
+@keyframes agentPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(59,181,74,.5); } 50% { box-shadow: 0 0 0 5px rgba(59,181,74,0); } }
 .agent-title { font-family: var(--serif); font-size: 15px; color: #1a1712; }
 .agent-sub { font-size: 11px; color: rgba(26,23,18,.55); }
-.agent-close { margin-left: auto; background: none; border: none; color: rgba(26,23,18,.55); font-size: 14px; cursor: pointer; }
-.agent-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f7f3ec; }
-.agent-msg { max-width: 88%; font-size: 13.5px; line-height: 1.5; padding: 10px 13px; border-radius: 14px; }
-.agent-msg.bot { align-self: flex-start; background: #eae2d2; color: #2a2620; border-bottom-left-radius: 4px; }
-.agent-msg.user { align-self: flex-end; background: var(--gold); color: #1a1712; border-bottom-right-radius: 4px; font-weight: 600; }
-.agent-questions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.agent-q-btn {
-  text-align: left; background: #fff; border: 1px solid rgba(26,23,18,.14); color: #2a2620; border-radius: 10px;
-  padding: 10px 12px; font-family: var(--sans); font-size: 12.5px; cursor: pointer; transition: border-color .2s;
+.agent-close { margin-left: auto; background: none; border: none; color: rgba(26,23,18,.5); font-size: 14px; cursor: pointer; width: 30px; height: 30px; border-radius: 999px; transition: background .2s, color .2s, transform .25s; }
+.agent-close:hover { background: rgba(26,23,18,.08); color: #1a1712; transform: rotate(90deg); }
+
+.agent-body { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(120% 55% at 100% 0%, rgba(212,177,116,.18), transparent 60%), #f7f3ec; scrollbar-width: thin; }
+.agent-msg { max-width: 88%; font-size: 13.5px; line-height: 1.55; padding: 10px 14px; border-radius: 18px; animation: agentIn .35s var(--ease) both; white-space: pre-line; }
+.agent-msg.bot { align-self: flex-start; background: #fff; color: #2a2620; border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(26,23,18,.08), 0 8px 20px -10px rgba(26,23,18,.22); }
+.agent-msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #1a1712; border-bottom-right-radius: 5px; font-weight: 600; }
+@keyframes agentIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.agent-typing { align-self: flex-start; background: #fff; border-radius: 18px; border-bottom-left-radius: 5px; padding: 14px 16px; display: flex; gap: 5px; box-shadow: 0 1px 2px rgba(26,23,18,.08), 0 8px 20px -10px rgba(26,23,18,.22); animation: agentIn .3s both; }
+.agent-typing span { width: 7px; height: 7px; border-radius: 999px; background: var(--gold); animation: agentDot 1s infinite ease-in-out; }
+.agent-typing span:nth-child(2) { animation-delay: .15s; }
+.agent-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes agentDot { 0%,60%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+.agent-chips { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.agent-chips.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.agent-topic {
+  position: relative; overflow: hidden; text-align: left; background: #fff; border: 1px solid rgba(26,23,18,.1);
+  border-radius: 16px; padding: 14px 12px; cursor: pointer; font-family: var(--sans); display: flex; flex-direction: column; gap: 7px;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; animation: agentIn .4s both;
 }
-.agent-q-btn:hover { border-color: var(--gold); }
-.agent-call {
-  display: block; text-align: center; padding: 13px; background: #0b0a08; border-top: 1px solid var(--line);
-  color: var(--gold-bright); font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none;
+.agent-topic:nth-child(2) { animation-delay: .07s; } .agent-topic:nth-child(3) { animation-delay: .14s; } .agent-topic:nth-child(4) { animation-delay: .21s; }
+.agent-topic .ti { font-size: 21px; transition: transform .35s var(--ease); display: inline-block; }
+.agent-topic .tn { font-size: 12.5px; font-weight: 700; color: #1a1712; }
+.agent-topic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(212,177,116,.3), transparent 70%); transform: translateX(-120%); transition: transform .6s; pointer-events: none; }
+.agent-topic:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 28px -12px rgba(212,177,116,.65); }
+.agent-topic:hover .ti { transform: scale(1.25) rotate(-8deg); }
+.agent-topic:hover::after { transform: translateX(120%); }
+
+.agent-q {
+  position: relative; text-align: left; background: #fff; border: 1px solid rgba(26,23,18,.12); color: #2a2620; border-radius: 12px;
+  padding: 10px 34px 10px 14px; font-family: var(--sans); font-size: 12.5px; line-height: 1.4; cursor: pointer;
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; animation: agentIn .35s both;
 }
+.agent-q::before { content: ""; position: absolute; left: 0; top: 50%; height: 0; width: 3px; background: var(--gold); border-radius: 3px; transform: translateY(-50%); transition: height .25s; }
+.agent-q::after { content: "→"; position: absolute; right: 12px; top: 50%; transform: translate(-6px,-50%); opacity: 0; color: #b8914f; transition: all .25s; }
+.agent-q:hover { transform: translateX(4px); border-color: var(--gold); box-shadow: 0 8px 20px -10px rgba(212,177,116,.75); }
+.agent-q:hover::before { height: 62%; }
+.agent-q:hover::after { opacity: 1; transform: translate(0,-50%); }
+.agent-q.asked { opacity: .55; }
+.agent-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.agent-mini { background: transparent; border: 1px dashed rgba(26,23,18,.25); color: #5a5246; border-radius: 999px; padding: 7px 13px; font: 600 11.5px var(--sans); cursor: pointer; text-decoration: none; transition: all .25s var(--ease); animation: agentIn .35s both; }
+.agent-mini:hover { border-style: solid; border-color: var(--gold); color: #1a1712; transform: translateY(-2px); background: rgba(212,177,116,.14); }
+.agent-actions { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; animation: agentIn .35s both; }
+.agent-act { background: #1a1712; color: var(--gold-bright); border: none; border-radius: 999px; padding: 9px 15px; font: 700 12px var(--sans); cursor: pointer; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, background .25s; }
+.agent-act:hover { transform: translateY(-2px); background: #000; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6); }
+
+.agent-input { display: flex; gap: 8px; padding: 10px 12px; background: #f7f3ec; border-top: 1px solid rgba(26,23,18,.08); }
+.agent-input input { flex: 1; min-width: 0; background: #fff; border: 1px solid rgba(26,23,18,.14); border-radius: 999px; padding: 10px 16px; font: 13px var(--sans); color: #1a1712; outline: none; transition: border-color .2s, box-shadow .2s; }
+.agent-input input::placeholder { color: rgba(26,23,18,.42); }
+.agent-input input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,177,116,.28); }
+.agent-input button { width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; border: none; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .25s var(--ease); }
+.agent-input button:hover { transform: scale(1.1) rotate(-12deg); }
+.agent-call { display: block; text-align: center; padding: 12px; background: #0b0a08; border-top: 1px solid var(--line); color: var(--gold-bright); font-family: var(--sans); font-size: 12.5px; font-weight: 700; text-decoration: none; transition: background .25s, letter-spacing .25s; }
+.agent-call:hover { background: #16120d; letter-spacing: .02em; }
 @media (max-width: 420px) {
-  .agent-phone { right: 16px; bottom: 16px; width: calc(100vw - 32px); }
+  .agent-phone { right: 12px; bottom: 12px; width: calc(100vw - 24px); height: calc(100vh - 24px); border-radius: 38px; }
   .agent-fab { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-fab-ring, .agent-avatar i, .agent-typing span { animation: none; }
+  .agent-msg, .agent-topic, .agent-q, .agent-mini, .agent-actions, .agent-phone.open { animation: none; }
 }
 
 /* ============ PROMISE ============ */
@@ -1917,17 +1969,19 @@ details[open] .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
 
 <!-- ===== COVARA AGENT ===== -->
 <button class="agent-fab" id="agentFab" aria-label="Open Covara Agent">
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0b0a08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <span class="agent-fab-ring"></span>
+  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#0b0a08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
   </svg>
+  <span class="agent-fab-badge" id="agentBadge">1</span>
 </button>
-<div class="agent-phone" id="agentPhone">
+<div class="agent-phone" id="agentPhone" role="dialog" aria-label="Covara Agent">
   <div class="agent-statusbar">
-    <span class="agent-time">9:41</span>
+    <span class="agent-time" id="agentTime">9:41</span>
     <span class="agent-island"></span>
     <span class="agent-battery">
       100%
-      <svg width="22" height="11" viewBox="0 0 22 11" fill="none">
+      <svg width="22" height="11" viewBox="0 0 22 11" fill="none" aria-hidden="true">
         <rect x="1" y="1" width="18" height="9" rx="2.5" stroke="#1a1712" stroke-width="1"/>
         <rect x="2.5" y="2.5" width="15" height="6" rx="1.2" fill="#1a1712"/>
         <rect x="20" y="3.5" width="1.5" height="4" rx="0.7" fill="#1a1712"/>
@@ -1935,17 +1989,21 @@ details[open] .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
     </span>
   </div>
   <div class="agent-head">
-    <span class="agent-dot"></span>
+    <div class="agent-avatar">C<i></i></div>
     <div>
       <div class="agent-title">Covara Agent</div>
-      <div class="agent-sub">Usually replies instantly</div>
+      <div class="agent-sub">Online · instant answers</div>
     </div>
     <button class="agent-close" id="agentClose" aria-label="Close">✕</button>
   </div>
-  <div class="agent-body" id="agentBody">
-    <div class="agent-msg bot">Hi! I'm the Covara Agent. Ask me anything below 👇</div>
-  </div>
-  <a href="tel:+919891170905" class="agent-call">📞 Call us: +91 98911 70905</a>
+  <div class="agent-body" id="agentBody" aria-live="polite"></div>
+  <form class="agent-input" id="agentForm" autocomplete="off">
+    <input type="text" id="agentInput" placeholder="Ask about pricing, process…" maxlength="200" aria-label="Type your question">
+    <button type="submit" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b0a08" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+  <a href="tel:+919891170905" class="agent-call">📞 Prefer to talk? +91 98911 70905</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1961,59 +2019,307 @@ function esc(str) {
 }
 
 // ---------- Covara Agent (rule-based, free — no API calls) ----------
+const AGENT_TOPICS = [
+  { id: "pricing", icon: "💰", name: "Pricing & plans" },
+  { id: "work", icon: "⚙️", name: "How we work" },
+  { id: "trust", icon: "🛡️", name: "Ownership & support" },
+  { id: "start", icon: "🚀", name: "Getting started" },
+];
+const A_CALL = { label: "📞 Call us", href: "tel:+919891170905" };
+const A_MAIL = { label: "✉️ Email us", href: "mailto:covaraglobal@gmail.com" };
 const AGENT_QA = [
-  { q: "How does the 48-hour prototype work?", a: "After a formal meeting and signed contract, we deliver a fully working prototype of your website within 48 hours. At this stage, you're welcome to request changes at no extra cost — once you're happy, we refine everything into your final website." },
-  { q: "What does \"managed forever\" mean?", a: "Managed forever means our work doesn't stop at launch. We continuously make updates for you, renew your domain, and upgrade your site over time to stay current with the latest trends and standards." },
-  { q: "Do I own my website and domain?", a: "Covara Global Pvt. Ltd. retains ownership of the domain. If our contract is terminated due to a fault on our end, ownership is transferred to you." },
-  { q: "Can you work with businesses outside India?", a: "Absolutely — we're glad to work with clients internationally, and currently offer our services in 115+ countries." },
-  { q: "What if I already have a website?", a: "We can host your project on that same domain through an ownership transfer. If the arrangement doesn't work out, a new domain will need to be purchased — reusing the old one isn't recommended." },
-  { q: "How much does a website cost?", a: "Our Growth Website Package starts at ₹12,000 one-time plus ₹2,000/month for full management. We also offer E-Restro at ₹4,000 and Student Portfolio Websites at ₹300/month, plus add-ons like e-commerce, SEO, and social media management. Use our pricing section below for an exact quote." },
-  { q: "What's included in the Student Portfolio Website?", a: "Built for students preparing study-abroad applications — a personal portfolio showcasing your projects, achievements, and story, all in one polished link at ₹300/month." },
-  { q: "What's included in E-Restro?", a: "Our complete package for restaurants and cafés — a website, a digital menu with QR scanner, social media assets, and full launch support, for ₹4,000 one-time." },
-  { q: "How do I get started?", a: "Use our pricing section to pick your services and send a request, or reach out directly via WhatsApp, email, or phone. We'll follow up to schedule a formal meeting and contract." },
+  // ---- Pricing & plans ----
+  { topic: "pricing", q: "How much does a website cost?",
+    a: "Our Growth Website Package is ₹12,000 one-time plus ₹2,000/month for full management. Specialty plans: E-Restro at ₹4,000 one-time and Student Portfolio Websites at ₹300/month. Add-ons like e-commerce, SEO and social media are priced separately.",
+    kw: ["price", "cost", "much", "pricing", "rate", "charge", "fees", "budget", "cheap", "afford", "rupees", "₹"], actions: [{ label: "See pricing", scroll: "#pricing" }] },
+  { topic: "pricing", q: "What's included in the Growth package?",
+    a: "A full custom website, domain and hosting managed for you, monthly updates and edits, SEO optimisation and priority support — ₹12,000 one-time plus ₹2,000/month.",
+    kw: ["growth", "package", "included", "include", "features", "get", "plan"], actions: [{ label: "See pricing", scroll: "#pricing" }] },
+  { topic: "pricing", q: "Which add-ons are available?",
+    a: "E-commerce / online store — ₹6,000\nBooking & reservation system — ₹5,000 (varies by scope)\nLogo & brand identity — ₹1,200\nAdvanced SEO & analytics — ₹1,600\nMulti-language support — ₹400\nSocial media management — ₹450/month",
+    kw: ["addon", "addons", "add-on", "add-ons", "extra", "ecommerce", "e-commerce", "store", "shop", "logo", "brand", "booking", "reservation", "seo", "analytics", "language", "multilingual", "social"], actions: [{ label: "See add-ons", scroll: "#pricing" }] },
+  { topic: "pricing", q: "What is Prestige Membership?",
+    a: "Prestige is our yearly membership at ₹2,800/year. It gives you same-day priority support and 15% off the services you opt for.",
+    kw: ["prestige", "membership", "premium", "priority", "yearly", "annual", "vip"], actions: [{ label: "See pricing", scroll: "#pricing" }] },
+  { topic: "pricing", q: "Do you offer any discounts?",
+    a: "Yes — Prestige Membership gives 15% off, and creator referral codes unlock 15% off as well. If you have a code, add it in your cart when you send a request.",
+    kw: ["discount", "offer", "coupon", "referral", "code", "promo", "creator", "deal", "off", "save"], actions: [] },
+  { topic: "pricing", q: "What's in the Student Portfolio Website?",
+    a: "Built for students preparing study-abroad applications — a personal portfolio showcasing your projects, achievements and story, all in one polished link, at ₹300/month.",
+    kw: ["student", "portfolio", "abroad", "university", "college", "admission", "application"], actions: [{ label: "See pricing", scroll: "#pricing" }] },
+  { topic: "pricing", q: "What's in E-Restro?",
+    a: "Our complete package for restaurants and cafés — a website, a digital menu with QR scanner, social media assets and full launch support, for ₹4,000 one-time.",
+    kw: ["restro", "restaurant", "cafe", "café", "menu", "qr", "food", "dining"], actions: [{ label: "See pricing", scroll: "#pricing" }] },
+  // ---- How we work ----
+  { topic: "work", q: "How does the 48-hour prototype work?",
+    a: "After a formal meeting and signed contract, we deliver a fully working prototype of your website within 48 hours. At this stage you're welcome to request changes at no extra cost — once you're happy, we refine everything into your final website.",
+    kw: ["48", "hour", "hours", "prototype", "fast", "quick", "timeline", "long", "days", "deliver", "delivery", "time", "turnaround"], actions: [] },
+  { topic: "work", q: "What services do you offer?",
+    a: "Website design & development, managed hosting and domains, SEO & analytics, e-commerce, booking systems, brand identity, and social media management.",
+    kw: ["services", "service", "offer", "provide", "do you do", "web", "design", "development", "build", "make"], actions: [{ label: "See services", scroll: "#services" }] },
+  { topic: "work", q: "What can I do in my client dashboard?",
+    a: "Your dashboard shows the services you've taken, their renewal and due dates, and notifications from our team. You can also add more services to your cart and send us a request in a tap.",
+    kw: ["dashboard", "login", "account", "portal", "client", "sign", "log"], actions: [{ label: "Client login", href: "login.html" }] },
+  { topic: "work", q: "Can I request changes after launch?",
+    a: "On the Growth package, monthly updates and edits are included — and with \"managed forever\" we keep improving your site over time. Just tell us what you'd like changed.",
+    kw: ["change", "changes", "edit", "edits", "update", "updates", "modify", "revision", "revisions"], actions: [] },
+  { topic: "work", q: "Do you handle social media?",
+    a: "Yes — Social Media Management is available as an add-on at ₹450/month, and E-Restro includes social media assets as part of the launch package.",
+    kw: ["social", "instagram", "facebook", "posts", "marketing", "content"], actions: [] },
+  // ---- Ownership & support ----
+  { topic: "trust", q: "What does \"managed forever\" mean?",
+    a: "Managed forever means our work doesn't stop at launch. We continuously make updates for you, renew your domain, and upgrade your site over time to stay current with the latest trends and standards.",
+    kw: ["managed", "forever", "maintenance", "maintain", "support", "after", "renew", "renewal", "hosting"], actions: [] },
+  { topic: "trust", q: "Do I own my website and domain?",
+    a: "Covara Global Pvt. Ltd. retains ownership of the domain. If our contract is terminated due to a fault on our end, ownership is transferred to you.",
+    kw: ["own", "owner", "ownership", "domain", "belong", "transfer", "mine"], actions: [] },
+  { topic: "trust", q: "What if I already have a website?",
+    a: "We can host your project on that same domain through an ownership transfer. If the arrangement doesn't work out, a new domain will need to be purchased — reusing the old one isn't recommended.",
+    kw: ["already", "existing", "current", "old", "migrate", "move", "redesign", "revamp"], actions: [] },
+  { topic: "trust", q: "Can you work with businesses outside India?",
+    a: "Absolutely — we're glad to work with clients internationally, and currently offer our services in 115+ countries.",
+    kw: ["outside", "india", "international", "abroad", "countries", "country", "global", "overseas", "worldwide", "usa", "uk", "dubai", "uae"], actions: [] },
+  { topic: "trust", q: "How can I reach you?",
+    a: "Call +91 98911 70905, email covaraglobal@gmail.com, or message @covaraglobal on Instagram. We respond within 24 hours.",
+    kw: ["reach", "contact", "phone", "call", "email", "mail", "whatsapp", "number", "instagram", "address", "talk"], actions: [A_CALL, A_MAIL] },
+  // ---- Getting started ----
+  { topic: "start", q: "How do I get started?",
+    a: "Reach out by phone or email and we'll set up a formal meeting. Once the contract is signed, you receive your Client ID and password for your dashboard — and your 48-hour prototype clock starts.",
+    kw: ["start", "begin", "started", "onboard", "hire", "join", "sign", "next", "step", "process", "proceed", "interested"], actions: [A_CALL, A_MAIL] },
+  { topic: "start", q: "How do I get my Client ID and password?",
+    a: "Accounts are issued by our team — there's no public sign-up. Contact covaraglobal@gmail.com or call +91 98911 70905 and we'll set you up.",
+    kw: ["client id", "password", "credentials", "username", "user id", "register", "signup", "cuc", "forgot", "access"], actions: [A_MAIL, A_CALL] },
 ];
 
 const agentFab = document.getElementById("agentFab");
 const agentPhone = document.getElementById("agentPhone");
 const agentBody = document.getElementById("agentBody");
+const agentForm = document.getElementById("agentForm");
+const agentInput = document.getElementById("agentInput");
+const agentReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let agentBusy = false, agentChips = null, agentStarted = false;
+const agentAsked = new Set();
+const agentSleep = (ms) => new Promise((r) => setTimeout(r, agentReduce ? 0 : ms));
 
-function appendQuestionsBlock() {
-  const block = document.createElement("div");
-  block.className = "agent-questions";
-  block.innerHTML = AGENT_QA.map((item, i) => `<button type="button" class="agent-q-btn" data-i="${i}">${esc(item.q)}</button>`).join("");
-  agentBody.appendChild(block);
-  block.querySelectorAll(".agent-q-btn").forEach((btn) => {
-    btn.addEventListener("click", () => askAgent(parseInt(btn.dataset.i, 10), block));
+function agentScroll(smooth = true) {
+  agentBody.scrollTo({ top: agentBody.scrollHeight, behavior: smooth && !agentReduce ? "smooth" : "auto" });
+}
+function agentEl(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clearChips() { if (agentChips) { agentChips.remove(); agentChips = null; } }
+function addUserMsg(text) { agentBody.appendChild(agentEl("div", "agent-msg user", text)); agentScroll(); }
+
+function makeAction(a) {
+  if (a.scroll) {
+    const b = agentEl("button", "agent-act", a.label);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      closeAgent();
+      const t = document.querySelector(a.scroll);
+      if (t) t.scrollIntoView({ behavior: "smooth" });
+    });
+    return b;
+  }
+  const l = agentEl("a", "agent-act", a.label);
+  l.href = a.href;
+  return l;
+}
+
+async function botSay(text, actions) {
+  const typing = agentEl("div", "agent-typing");
+  typing.innerHTML = "<span></span><span></span><span></span>";
+  agentBody.appendChild(typing);
+  agentScroll();
+  await agentSleep(Math.min(1100, 450 + text.length * 3));
+  typing.remove();
+  const msg = agentEl("div", "agent-msg bot");
+  agentBody.appendChild(msg);
+  if (agentReduce) {
+    msg.textContent = text;
+  } else {
+    for (let i = 3; i < text.length; i += 3) {
+      msg.textContent = text.slice(0, i);
+      agentBody.scrollTop = agentBody.scrollHeight;
+      await agentSleep(12);
+    }
+    msg.textContent = text;
+  }
+  if (actions && actions.length) {
+    const row = agentEl("div", "agent-actions");
+    actions.forEach((a) => row.appendChild(makeAction(a)));
+    agentBody.appendChild(row);
+  }
+  agentScroll();
+}
+
+function questionChip(item) {
+  const b = agentEl("button", "agent-q" + (agentAsked.has(item.q) ? " asked" : ""), item.q);
+  b.type = "button";
+  b.addEventListener("click", () => onQuestion(item));
+  return b;
+}
+function miniChip(label, fn, href) {
+  const e = href ? agentEl("a", "agent-mini", label) : agentEl("button", "agent-mini", label);
+  if (href) e.href = href; else { e.type = "button"; e.addEventListener("click", fn); }
+  return e;
+}
+function showTopics() {
+  clearChips();
+  const wrap = agentEl("div", "agent-chips topics");
+  AGENT_TOPICS.forEach((t) => {
+    const b = agentEl("button", "agent-topic");
+    b.type = "button";
+    b.appendChild(agentEl("span", "ti", t.icon));
+    b.appendChild(agentEl("span", "tn", t.name));
+    b.addEventListener("click", () => onTopic(t));
+    wrap.appendChild(b);
   });
-  agentBody.scrollTop = agentBody.scrollHeight;
+  agentBody.appendChild(wrap);
+  agentChips = wrap;
+  agentScroll();
+}
+function showQuestions(topicId) {
+  clearChips();
+  const wrap = agentEl("div", "agent-chips");
+  AGENT_QA.filter((x) => x.topic === topicId).forEach((x) => wrap.appendChild(questionChip(x)));
+  const row = agentEl("div", "agent-row");
+  row.appendChild(miniChip("← Other topics", () => onBrowse()));
+  wrap.appendChild(row);
+  agentBody.appendChild(wrap);
+  agentChips = wrap;
+  agentScroll();
+}
+function showFollowUps(item) {
+  clearChips();
+  const wrap = agentEl("div", "agent-chips");
+  AGENT_QA.filter((x) => x.topic === item.topic && x !== item && !agentAsked.has(x.q)).slice(0, 3)
+    .forEach((x) => wrap.appendChild(questionChip(x)));
+  const row = agentEl("div", "agent-row");
+  row.appendChild(miniChip("Browse topics", () => onBrowse()));
+  row.appendChild(miniChip("📞 Talk to a human", null, "tel:+919891170905"));
+  wrap.appendChild(row);
+  agentBody.appendChild(wrap);
+  agentChips = wrap;
+  agentScroll();
 }
 
-function askAgent(i, sourceBlock) {
-  const item = AGENT_QA[i];
-  sourceBlock.remove();
-
-  const userMsg = document.createElement("div");
-  userMsg.className = "agent-msg user";
-  userMsg.textContent = item.q;
-  agentBody.appendChild(userMsg);
-
-  const botMsg = document.createElement("div");
-  botMsg.className = "agent-msg bot";
-  botMsg.textContent = item.a;
-  agentBody.appendChild(botMsg);
-
-  appendQuestionsBlock();
+async function onTopic(t) {
+  if (agentBusy) return;
+  agentBusy = true; clearChips();
+  addUserMsg(t.name);
+  await botSay(`Here's what people usually ask about ${t.name.toLowerCase()}:`);
+  showQuestions(t.id);
+  agentBusy = false;
+}
+async function onBrowse() {
+  if (agentBusy) return;
+  agentBusy = true; clearChips();
+  addUserMsg("Show me other topics");
+  await botSay("Sure — what would you like to explore?");
+  showTopics();
+  agentBusy = false;
+}
+async function answerItem(item) {
+  await botSay(item.a, item.actions);
+  agentAsked.add(item.q);
+  showFollowUps(item);
+}
+async function onQuestion(item) {
+  if (agentBusy) return;
+  agentBusy = true; clearChips();
+  addUserMsg(item.q);
+  await answerItem(item);
+  agentBusy = false;
 }
 
-appendQuestionsBlock();
-agentFab.addEventListener("click", () => {
+function matchIntent(text) {
+  const t = text.toLowerCase();
+  const short = t.split(/\s+/).length <= 4;
+  if (short && /^(hi+|hello|hey+|namaste|good (morning|afternoon|evening))\b/.test(t)) return { type: "greet" };
+  if (/\b(thanks|thank you|thx|great|awesome)\b/.test(t) && short) return { type: "thanks" };
+  if (/\b(who are you|what are you|are you (a )?(bot|ai|human|real))\b/.test(t)) return { type: "about" };
+  if (/\b(human|person|someone|representative|speak to|talk to|call me)\b/.test(t)) return { type: "human" };
+  const words = t.replace(/[^a-z0-9₹\s-]/g, " ").split(/\s+/).filter(Boolean);
+  let best = null, bestScore = 0;
+  for (const item of AGENT_QA) {
+    let s = 0;
+    for (const k of item.kw) {
+      if (k.includes(" ") ? t.includes(k) : words.some((w) => w === k || (k.length >= 4 && w.startsWith(k)))) s += 3;
+    }
+    for (const w of item.q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/)) {
+      if (w.length > 4 && words.includes(w)) s += 1;
+    }
+    if (s > bestScore) { best = item; bestScore = s; }
+  }
+  return bestScore >= 3 ? { type: "qa", item: best } : { type: "none" };
+}
+
+async function onType(text) {
+  agentBusy = true; clearChips();
+  addUserMsg(text);
+  const r = matchIntent(text);
+  if (r.type === "qa") {
+    await answerItem(r.item);
+  } else if (r.type === "greet") {
+    await botSay("Hello! 👋 Great to have you here. What would you like to know?"); showTopics();
+  } else if (r.type === "thanks") {
+    await botSay("You're very welcome! Anything else I can help with?"); showTopics();
+  } else if (r.type === "about") {
+    await botSay("I'm the Covara Agent — a quick-answer assistant for Covara Global. I can answer common questions about pricing, how we work and getting started. For anything else, our team is a call away.", [A_CALL]); showTopics();
+  } else if (r.type === "human") {
+    await botSay("Of course — our team is happy to help directly. We respond within 24 hours, and calls are answered during working hours.", [A_CALL, A_MAIL]); showTopics();
+  } else {
+    await botSay("I'm not sure I have a good answer for that one — our team can help directly. Or pick a topic and I'll point you in the right direction.", [A_CALL, A_MAIL]); showTopics();
+  }
+  agentBusy = false;
+}
+
+async function startAgentConversation() {
+  agentBusy = true;
+  const h = new Date().getHours();
+  const g = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  await botSay(`${g}! 👋 I'm the Covara Agent — I can answer most questions about our services instantly.`);
+  await botSay("Ask me anything, or pick a topic below.");
+  showTopics();
+  agentBusy = false;
+}
+
+function openAgent() {
   agentPhone.classList.add("open");
   agentFab.classList.add("hide");
-});
-document.getElementById("agentClose").addEventListener("click", () => {
+  try { sessionStorage.setItem("covara_agent_seen", "1"); } catch {}
+  document.getElementById("agentBadge").style.display = "none";
+  if (!agentStarted) { agentStarted = true; startAgentConversation(); }
+  setTimeout(() => agentInput.focus({ preventScroll: true }), 300);
+}
+function closeAgent() {
   agentPhone.classList.remove("open");
   agentFab.classList.remove("hide");
+}
+try { if (sessionStorage.getItem("covara_agent_seen")) document.getElementById("agentBadge").style.display = "none"; } catch {}
+
+agentFab.addEventListener("click", openAgent);
+document.getElementById("agentClose").addEventListener("click", closeAgent);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && agentPhone.classList.contains("open")) closeAgent(); });
+agentForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = agentInput.value.trim();
+  if (!v || agentBusy) return;
+  agentInput.value = "";
+  onType(v.slice(0, 200));
 });
+
+// live clock in the phone's status bar
+function agentTick() {
+  const d = new Date();
+  document.getElementById("agentTime").textContent = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+agentTick();
+setInterval(agentTick, 30000);
 
 function initials(name) {
   const parts = (name || "").trim().split(/\s+/).filter(Boolean);
