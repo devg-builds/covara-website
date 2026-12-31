@@ -42,6 +42,8 @@
   .meta{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ivory-dim)}
   .meta b{color:var(--ivory);display:block;font-size:15px;margin-top:2px}
   .due-badge{margin-top:14px;font-size:13px;font-family:var(--serif);font-style:italic}
+  .money{margin-top:6px;font-size:13px;color:var(--ivory-dim)}
+  .money.due-amt{color:var(--gold-bright);font-weight:600}
   .due-ok{color:var(--ivory-faint)}
   .due-soon{color:var(--gold-bright)}
   .due-over{color:#e58b7a}
@@ -157,6 +159,8 @@ function dueInfo(dueDate) {
           ${p.start_date ? `<div>Started<b>${new Date(p.start_date).toLocaleDateString()}</b></div>` : ""}
         </div>
         <div class="due-badge ${due.cls}">${due.text}</div>
+        ${Number(p.amount_inr) > 0 ? `<div class="money due-amt">Amount due: ₹${Math.round(p.amount_inr).toLocaleString("en-IN")}</div>` : ""}
+        ${Number(p.paid_total) > 0 ? `<div class="money">Paid so far: ₹${Math.round(p.paid_total).toLocaleString("en-IN")}${p.last_paid_at ? " · last on " + new Date(p.last_paid_at).toLocaleDateString() : ""}</div>` : ""}
         ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ""}
       </div>`;
     })

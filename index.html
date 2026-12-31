@@ -1808,21 +1808,21 @@ details[open] .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
       </div>
       <div class="svc-sub reveal"><h3>Choose a package</h3></div>
       <div class="svc-grid">
-        <article class="svc-card featured reveal reveal-scale">
+        <article class="svc-card featured reveal reveal-scale" data-card="growth">
           <span class="badge">Most popular</span>
           <h4>Growth Website Package</h4>
           <p class="svc-price"><span class="amount">₹12,000</span><span class="per">+ ₹2,000/mo</span></p>
           <p class="svc-desc">Full custom website, domain + hosting managed, monthly updates, SEO optimization, priority support.</p>
           <button type="button" class="btn btn-gold btn-block add-to-cart" data-svc="growth" data-label="Growth Website Package" data-onetime="12000" data-monthly="2000">Add to cart</button>
         </article>
-        <article class="svc-card reveal reveal-scale d-2">
+        <article class="svc-card reveal reveal-scale d-2" data-card="erestro">
           <span class="badge">New launch</span>
           <h4>E-Restro</h4>
-          <p class="svc-price"><span class="amount">₹4,000</span><span class="per">one-time · full launch</span></p>
+          <p class="svc-price"><span class="amount">₹4,000</span><span class="per" data-per-onetime="one-time · full launch">one-time · full launch</span></p>
           <p class="svc-desc">Website, digital menu with QR scanner, social assets, and full launch support for restaurants &amp; cafés.</p>
           <button type="button" class="btn btn-gold btn-block add-to-cart" data-svc="erestro" data-label="E-Restro — Restaurants &amp; Cafés" data-onetime="4000" data-monthly="0">Add to cart</button>
         </article>
-        <article class="svc-card reveal reveal-scale d-3">
+        <article class="svc-card reveal reveal-scale d-3" data-card="portfolio">
           <span class="badge">For students</span>
           <h4>Student Portfolio Website</h4>
           <p class="svc-price"><span class="amount">₹300</span><span class="per">per month</span></p>
@@ -2329,26 +2329,72 @@ function initials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-const ADDON_CATALOG = [
-  { id: "ecommerce", label: "E-commerce / online store", price: 6000, cycle: "onetime", icon: "🛒" },
-  { id: "logo", label: "Logo & brand identity", price: 1200, cycle: "onetime", icon: "🎨" },
-  { id: "booking", label: "Booking / reservation system", price: 5000, cycle: "onetime", icon: "📅" },
-  { id: "multilang", label: "Multi-language support", price: 400, cycle: "onetime", icon: "🌐" },
-  { id: "seo", label: "Advanced SEO & analytics", price: 1600, cycle: "onetime", icon: "📈" },
-  { id: "social", label: "Social media management", price: 450, cycle: "monthly", icon: "📣" },
-  { id: "prestige", label: "Prestige Membership (15% off + priority support)", price: 2800, cycle: "yearly", icon: "✦" },
+// Built-in defaults — used until (or if) the live price list can't be loaded.
+const ADDON_FALLBACK = [
+  { id: "ecommerce", label: "E-commerce / online store", icon: "🛒", note: "", onetime: 6000, monthly: 0, yearly: 0 },
+  { id: "logo", label: "Logo & brand identity", icon: "🎨", note: "", onetime: 1200, monthly: 0, yearly: 0 },
+  { id: "booking", label: "Booking / reservation system", icon: "📅", note: "price may vary by scope", onetime: 5000, monthly: 0, yearly: 0 },
+  { id: "multilang", label: "Multi-language support", icon: "🌐", note: "", onetime: 400, monthly: 0, yearly: 0 },
+  { id: "seo", label: "Advanced SEO & analytics", icon: "📈", note: "", onetime: 1600, monthly: 0, yearly: 0 },
+  { id: "social", label: "Social media management", icon: "📣", note: "", onetime: 0, monthly: 450, yearly: 0 },
+  { id: "prestige", label: "Prestige Membership (15% off + priority support)", icon: "✦", note: "", onetime: 0, monthly: 0, yearly: 2800 },
 ];
-
+const STATIC_CARDS = ["growth", "erestro", "portfolio"];
 const addonGrid = document.getElementById("addonGrid");
-if (addonGrid) {
-  addonGrid.innerHTML = ADDON_CATALOG.map(
+
+function inrText(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+function priceText(r) {
+  const parts = [];
+  if (r.onetime > 0) parts.push(inrText(r.onetime));
+  if (r.monthly > 0) parts.push(inrText(r.monthly) + "/mo");
+  if (r.yearly > 0) parts.push(inrText(r.yearly) + "/yr");
+  return parts.join(" + ") || "Custom";
+}
+function renderAddonGrid(list) {
+  if (!addonGrid) return;
+  addonGrid.innerHTML = list.map(
     (a) => `
     <div class="addon-card">
-      <span class="addon-card-left">${a.icon} ${a.label}<span class="amt">₹${a.price.toLocaleString("en-IN")}${a.cycle === "monthly" ? "/mo" : a.cycle === "yearly" ? "/yr" : ""}</span></span>
-      <button type="button" class="add-to-cart" data-svc="${a.id}" data-label="${a.label.replace(/"/g, "&quot;")}" data-onetime="${a.cycle === "onetime" ? a.price : 0}" data-monthly="${a.cycle === "monthly" ? a.price : 0}" data-yearly="${a.cycle === "yearly" ? a.price : 0}">Add</button>
+      <span class="addon-card-left">${esc(a.icon || "✦")} ${esc(a.label)}<span class="amt">${esc(priceText(a))}${a.note ? " · " + esc(a.note) : ""}</span></span>
+      <button type="button" class="add-to-cart" data-svc="${esc(a.id)}" data-label="${esc(a.label)}" data-onetime="${a.onetime}" data-monthly="${a.monthly}" data-yearly="${a.yearly}">Add</button>
     </div>`
   ).join("");
 }
+renderAddonGrid(ADDON_FALLBACK);
+
+// Live prices from the admin-editable catalog (services_catalog table)
+function applyCatalog(rows) {
+  const norm = rows.map((r) => ({
+    id: r.id, label: r.label, icon: r.icon || "✦", note: r.note || "", active: r.active, sort: r.sort || 0,
+    onetime: Number(r.onetime_inr) || 0, monthly: Number(r.monthly_inr) || 0, yearly: Number(r.yearly_inr) || 0,
+  }));
+  const byId = Object.fromEntries(norm.map((r) => [r.id, r]));
+  STATIC_CARDS.forEach((id) => {
+    const card = document.querySelector(`[data-card="${id}"]`);
+    const r = byId[id];
+    if (!card || !r) return;
+    card.style.display = r.active ? "" : "none";
+    const amount = card.querySelector(".svc-price .amount");
+    const per = card.querySelector(".svc-price .per");
+    if (r.onetime > 0) {
+      amount.textContent = inrText(r.onetime);
+      per.textContent = r.monthly > 0 ? "+ " + inrText(r.monthly) + "/mo" : r.yearly > 0 ? "+ " + inrText(r.yearly) + "/yr" : (per.dataset.perOnetime || "one-time");
+    } else if (r.monthly > 0) {
+      amount.textContent = inrText(r.monthly); per.textContent = "per month";
+    } else if (r.yearly > 0) {
+      amount.textContent = inrText(r.yearly); per.textContent = "per year";
+    }
+    const btn = card.querySelector(".add-to-cart");
+    if (btn) { btn.dataset.label = r.label; btn.dataset.onetime = r.onetime; btn.dataset.monthly = r.monthly; btn.dataset.yearly = r.yearly; }
+  });
+  renderAddonGrid(norm.filter((r) => r.active && !STATIC_CARDS.includes(r.id)).sort((x, y) => x.sort - y.sort));
+}
+(async () => {
+  try {
+    const { data, error } = await sbPublic.from("services_catalog").select("*").order("sort");
+    if (!error && data && data.length) applyCatalog(data);
+  } catch { /* keep the built-in prices */ }
+})();
 
 // ---------- Cart (localStorage) ----------
 function getCart() {
@@ -2381,23 +2427,23 @@ function addToCart(svc) {
   openCart();
 }
 
-document.querySelectorAll(".add-to-cart").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const svc = {
-      svc: btn.dataset.svc,
-      label: btn.dataset.label,
-      onetime: parseInt(btn.dataset.onetime, 10) || 0,
-      monthly: parseInt(btn.dataset.monthly, 10) || 0,
-      yearly: parseInt(btn.dataset.yearly, 10) || 0,
-    };
-    const { data: { session } } = await sbPublic.auth.getSession();
-    if (!session) {
-      sessionStorage.setItem("covara_pending_add", JSON.stringify(svc));
-      window.location.href = "login.html?next=" + encodeURIComponent("index.html#pricing");
-      return;
-    }
-    addToCart(svc);
-  });
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".add-to-cart");
+  if (!btn) return;
+  const svc = {
+    svc: btn.dataset.svc,
+    label: btn.dataset.label,
+    onetime: parseInt(btn.dataset.onetime, 10) || 0,
+    monthly: parseInt(btn.dataset.monthly, 10) || 0,
+    yearly: parseInt(btn.dataset.yearly, 10) || 0,
+  };
+  const { data: { session } } = await sbPublic.auth.getSession();
+  if (!session) {
+    sessionStorage.setItem("covara_pending_add", JSON.stringify(svc));
+    window.location.href = "login.html?next=" + encodeURIComponent("index.html#pricing");
+    return;
+  }
+  addToCart(svc);
 });
 
 // ---------- Cart panel ----------

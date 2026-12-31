@@ -22,6 +22,11 @@ function generatePassword(len = 10) {
   return out;
 }
 
+async function logActivity(admin, actorId, action, target, detail) {
+  const { error } = await admin.from("admin_activity").insert({ actor_id: actorId, action, target, detail });
+  if (error) console.error("admin-clients: activity log failed:", error.message);
+}
+
 function clip(v, max) {
   return String(v || "").trim().slice(0, max);
 }
@@ -101,6 +106,7 @@ module.exports = async (req, res) => {
       await admin.auth.admin.deleteUser(uid); // roll back so nothing half-created is left
       return res.status(500).json({ error: "Could not finish creating the client." });
     }
+    await logActivity(admin, userData.user.id, "client_created", cuc, fullName);
     return res.status(200).json({ ok: true, cuc_id: cuc, password, fullName });
   }
 
@@ -121,6 +127,8 @@ module.exports = async (req, res) => {
     const { error: vErr } = await admin.from("client_credentials")
       .update({ password_plain: password, updated_at: new Date().toISOString() }).eq("user_id", userId);
     if (vErr) console.error("admin-clients: vault update failed:", vErr.message);
+    const { data: who } = await admin.from("profiles").select("cuc_id").eq("id", userId).single();
+    await logActivity(admin, userData.user.id, "password_reset", who?.cuc_id || userId, "Password reset");
     return res.status(200).json({ ok: true, password });
   }
 
@@ -129,13 +137,14 @@ module.exports = async (req, res) => {
     const userId = String(body.userId || "");
     if (!UUID_RE.test(userId)) return res.status(400).json({ error: "Invalid client." });
     if (userId === userData.user.id) return res.status(400).json({ error: "You can't delete your own admin account." });
-    const { data: target } = await admin.from("profiles").select("is_admin").eq("id", userId).single();
+    const { data: target } = await admin.from("profiles").select("is_admin, cuc_id, full_name").eq("id", userId).single();
     if (target?.is_admin) return res.status(400).json({ error: "Admin accounts can't be deleted here." });
     const { error: delErr } = await admin.auth.admin.deleteUser(userId);
     if (delErr) {
       console.error("admin-clients: delete failed:", delErr.message);
       return res.status(400).json({ error: "Could not delete that client." });
     }
+    await logActivity(admin, userData.user.id, "client_deleted", target?.cuc_id || userId, target?.full_name || "");
     return res.status(200).json({ ok: true });
   }
 

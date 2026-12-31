@@ -76,6 +76,46 @@
   .notif-log .n{padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
   .notif-log .n small{display:block;color:var(--ivory-faint);margin-top:4px}
   #gate{padding:60px;text-align:center;color:var(--ivory-dim)}
+  .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;align-self:flex-start}
+  .side-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory-faint);padding:14px 12px 4px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+  .stat{text-align:left;background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font-family:var(--sans);color:var(--ivory);display:flex;flex-direction:column;gap:4px;transition:border-color .2s,transform .2s;width:auto;margin:0}
+  .stat:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .stat .k{font-size:11.5px;color:var(--ivory-dim);text-transform:uppercase;letter-spacing:.05em}
+  .stat .v{font-family:var(--serif);font-size:24px;color:var(--gold-bright)}
+  .stat .s{font-size:12px;color:var(--ivory-faint)}
+  .stat.bad .v{color:#e58b7a}
+  .ov-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:1000px){.ov-cols{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{background:none;border:1px solid var(--line);color:var(--ivory-dim);border-radius:999px;padding:7px 14px;font-family:var(--sans);font-size:12.5px;cursor:pointer}
+  .chip:hover{border-color:var(--gold)}
+  .chip.active{border-color:var(--gold);color:var(--gold-bright);background:rgba(212,177,116,.08)}
+  .chip .n{opacity:.7;margin-left:4px}
+  .pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .pill.pending{color:#e58b7a;border-color:rgba(229,139,122,.5)}
+  .pill.overdue{color:#fff;background:#b8473b;border-color:#b8473b}
+  .pill.soon{color:var(--gold-bright);border-color:var(--gold)}
+  .pill.ok{color:#7fcf8d;border-color:rgba(127,207,141,.4)}
+  .pill.expired{color:var(--ivory-faint)}
+  .mini-list .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .mini-list .row:last-child{border-bottom:none}
+  .mini-list small{display:block;color:var(--ivory-faint);font-size:12px;margin-top:2px}
+  .mini-list .empty{color:var(--ivory-faint);font-size:13.5px;padding:6px 0}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal-box{width:min(420px,100%);max-height:90vh;overflow-y:auto;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .modal-box h3{font-family:var(--serif);font-weight:450;font-size:19px;margin-bottom:8px}
+  .modal-actions{display:flex;gap:10px;margin-top:18px}
+  .modal-actions .btn,.modal-actions .btn-cancel{margin:0;flex:1}
+  .csr-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .csr-tools .rowbtn{margin:0}
+  .csr-notes{margin-top:12px}
+  .csr-notes textarea{min-height:48px;font-size:13px}
+  .price-table input[type=number],.price-table input[type=text]{padding:7px 9px;font-size:13px;min-width:78px}
+  .price-table td{vertical-align:middle}
+  .info-notes{margin-top:16px}
+  .info-notes textarea{min-height:70px}
   .cred-result{margin-top:18px;border:1px solid var(--gold);border-radius:14px;padding:18px 20px;background:rgba(212,177,116,.06);display:none}
   .cred-result.show{display:block}
   .cred-result .big{font-family:var(--serif);font-size:22px;color:var(--gold-bright);margin:4px 0}
@@ -125,11 +165,21 @@
   <div class="sidebar" id="sidebarEl">
     <a href="index.html" class="logo">Covara<span>.</span><span class="badge-admin">Admin</span></a>
     <nav class="side-nav">
-      <button class="active" data-view="info">🔎 Customer Information</button>
+      <button class="active" data-view="overview">🏠 Overview</button>
+      <div class="side-label">Clients</div>
+      <button data-view="info">🔎 Customer Information</button>
       <button data-view="creds">🔑 Client Credentials</button>
       <button data-view="assign">📦 Services Assignment</button>
-      <button data-view="csr">📨 Client Service Request <span class="csr-badge" id="csrBadge" style="display:none">0</span></button>
+      <div class="side-label">Money</div>
+      <button data-view="money">💳 Payments &amp; Renewals <span class="csr-badge" id="moneyBadge" style="display:none">0</span></button>
+      <button data-view="referrals">🎟️ Referrals</button>
+      <div class="side-label">Requests &amp; messages</div>
+      <button data-view="csr">📨 Client Requests <span class="csr-badge" id="csrBadge" style="display:none">0</span></button>
       <button data-view="notify">🔔 Notifications</button>
+      <div class="side-label">System</div>
+      <button data-view="prices">🏷️ Services &amp; Prices</button>
+      <button data-view="activity">🧾 Activity Log</button>
+      <button data-view="backup">💾 Export &amp; Backup</button>
     </nav>
     <div class="side-foot">
       <span class="email" id="emailTag"></span>
@@ -138,12 +188,121 @@
   </div>
 
   <main>
+    <!-- ===== OVERVIEW ===== -->
+    <div class="panel-view active" id="view-overview">
+      <h1>Overview</h1>
+      <div class="stat-grid" id="ovStats"></div>
+      <div class="ov-cols">
+        <div class="panel"><h2>Payments &amp; renewals to watch</h2><div class="mini-list" id="ovDue"></div></div>
+        <div class="panel"><h2>Latest requests</h2><div class="mini-list" id="ovReqs"></div></div>
+      </div>
+      <div class="panel">
+        <button type="button" class="btn" id="ovRemind" style="margin-top:0">Send renewal reminders now</button>
+        <span class="msg" id="ovMsg" style="margin-left:12px"></span>
+        <p class="note" style="margin:12px 0 0">Reminders also go out automatically every morning at 9:00 AM IST — a heads-up 3 days before a due date, and one notice when it's overdue.</p>
+      </div>
+    </div>
+
+    <!-- ===== PAYMENTS & RENEWALS ===== -->
+    <div class="panel-view" id="view-money">
+      <h1>Payments &amp; Renewals</h1>
+      <div class="panel">
+        <div class="chips" id="moneyFilters"></div>
+        <div class="table-wrap"><table class="cust-table">
+          <thead><tr><th>Client</th><th>Service</th><th>Due</th><th>Amount due</th><th>Paid so far</th><th>Status</th><th></th></tr></thead>
+          <tbody id="moneyBody"></tbody>
+        </table></div>
+        <div class="msg" id="moneyMsg"></div>
+      </div>
+      <div class="panel">
+        <h2>Recent payments</h2>
+        <div class="table-wrap"><table class="cust-table">
+          <thead><tr><th>Date</th><th>Client</th><th>Service</th><th>Amount</th><th>Note</th></tr></thead>
+          <tbody id="payBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ===== REFERRALS ===== -->
+    <div class="panel-view" id="view-referrals">
+      <h1>Referrals</h1>
+      <div class="panel">
+        <p class="note">How each creator code is performing. "Collected" counts payments on services you created from that code's requests.</p>
+        <div class="table-wrap"><table class="cust-table">
+          <thead><tr><th>Code</th><th>Requests</th><th>Converted</th><th>Quoted value</th><th>Collected</th></tr></thead>
+          <tbody id="refBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ===== SERVICES & PRICES ===== -->
+    <div class="panel-view" id="view-prices">
+      <h1>Services &amp; Prices</h1>
+      <div class="panel">
+        <p class="note">Changes update the pricing cards, add-ons, cart and quote totals on your website. Prices written inside the FAQ and the Covara Agent's answers are plain text — edit those separately if you change a price.</p>
+        <div class="table-wrap"><table class="cust-table price-table">
+          <thead><tr><th>Service</th><th>One-time ₹</th><th>Monthly ₹</th><th>Yearly ₹</th><th>Shown</th><th></th></tr></thead>
+          <tbody id="priceBody"></tbody>
+        </table></div>
+        <div class="msg" id="priceMsg"></div>
+      </div>
+      <div class="panel">
+        <h2>Add a new service</h2>
+        <form id="newSvcForm" autocomplete="off">
+          <div class="grid2">
+            <div><label for="nsId">Short ID (letters, no spaces)</label><input type="text" id="nsId" required maxlength="30" pattern="[a-z0-9_-]+" placeholder="e.g. chatbot"></div>
+            <div><label for="nsLabel">Name shown to clients</label><input type="text" id="nsLabel" required maxlength="80"></div>
+          </div>
+          <div class="grid2">
+            <div><label for="nsOne">One-time ₹</label><input type="number" id="nsOne" min="0" value="0"></div>
+            <div><label for="nsMon">Monthly ₹</label><input type="number" id="nsMon" min="0" value="0"></div>
+          </div>
+          <div class="grid2">
+            <div><label for="nsYr">Yearly ₹</label><input type="number" id="nsYr" min="0" value="0"></div>
+            <div><label for="nsIcon">Icon (emoji)</label><input type="text" id="nsIcon" maxlength="4" placeholder="🚀"></div>
+          </div>
+          <label for="nsNote">Small note (optional)</label><input type="text" id="nsNote" maxlength="80" placeholder="e.g. price may vary by scope">
+          <button type="submit" class="btn">Add service</button>
+          <div class="msg" id="nsMsg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== ACTIVITY LOG ===== -->
+    <div class="panel-view" id="view-activity">
+      <h1>Activity Log</h1>
+      <div class="panel">
+        <p class="note">The last 300 admin actions — who did what, and when.</p>
+        <div class="table-wrap"><table class="cust-table">
+          <thead><tr><th>When</th><th>By</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+          <tbody id="activityBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ===== EXPORT & BACKUP ===== -->
+    <div class="panel-view" id="view-backup">
+      <h1>Export &amp; Backup</h1>
+      <div class="panel">
+        <p class="note">Download your data any time. Spreadsheet files open in Excel or Google Sheets. Passwords from the credentials vault are deliberately <b>not</b> included in any export.</p>
+        <div class="cred-actions" style="gap:10px">
+          <button type="button" class="rowbtn" data-export="clients">Clients (CSV)</button>
+          <button type="button" class="rowbtn" data-export="services">Services &amp; billing (CSV)</button>
+          <button type="button" class="rowbtn" data-export="payments">Payments (CSV)</button>
+          <button type="button" class="rowbtn" data-export="requests">Requests (CSV)</button>
+          <button type="button" class="rowbtn" data-export="activity">Activity log (CSV)</button>
+        </div>
+        <div style="margin-top:18px"><button type="button" class="btn" id="exportAll" style="margin-top:0">Download full backup (JSON)</button></div>
+        <div class="msg" id="exportMsg"></div>
+      </div>
+    </div>
+
     <!-- ===== CUSTOMER INFORMATION ===== -->
-    <div class="panel-view active" id="view-info">
+    <div class="panel-view" id="view-info">
       <h1>Customer Information</h1>
       <div class="panel">
         <div class="search-wrap">
-          <label>Search by name or email</label>
+          <label>Search by name, Client ID or email</label>
           <input type="text" id="infoSearch" placeholder="Type a name or email…" autocomplete="off">
           <div class="search-results" id="infoResults"></div>
         </div>
@@ -209,40 +368,30 @@
           <div id="currentServices"></div>
 
           <h2 style="margin-top:26px">Add a service</h2>
-          <form id="pkgForm">
+          <form id="pkgForm" autocomplete="off">
             <div class="grid2">
               <div>
-                <label>Service</label>
-                <select id="serviceName" required>
-                  <option>Starter website</option>
-                  <option>Growth package</option>
-                  <option>Enterprise / custom</option>
-                  <option>E-Restro</option>
-                  <option>Student Portfolio Website</option>
-                </select>
+                <label for="serviceName">Service</label>
+                <select id="serviceName" required></select>
+                <div id="customNameWrap" style="display:none"><label for="customName">Custom service name</label><input type="text" id="customName" maxlength="100"></div>
               </div>
-              <div>
-                <label>Plan price (display text)</label>
-                <input type="text" id="planPrice" placeholder="₹2,000/mo">
-              </div>
+              <div><label for="planPrice">Plan price (display text)</label><input type="text" id="planPrice" placeholder="₹2,000/mo"></div>
             </div>
             <div class="grid2">
-              <div>
-                <label>Status</label>
-                <select id="status">
-                  <option value="active">Active</option>
-                  <option value="pending">Pending (unpaid)</option>
-                  <option value="expired">Expired</option>
-                </select>
-              </div>
-              <div>
-                <label>Due / renewal date</label>
-                <input type="date" id="dueDate">
-              </div>
+              <div><label for="amountDue">Amount due now (₹)</label><input type="number" id="amountDue" min="0" step="any" value="0"></div>
+              <div><label for="recurringAmt">Recurring amount (₹)</label><input type="number" id="recurringAmt" min="0" step="any" value="0"></div>
             </div>
-            <label>Start date</label>
-            <input type="date" id="startDate">
-            <label>Notes (visible to the customer)</label>
+            <div class="grid2">
+              <div><label for="billingCycle">Billing cycle</label>
+                <select id="billingCycle"><option value="">One-time (no renewal)</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+              <div><label for="status">Status</label>
+                <select id="status"><option value="active">Active</option><option value="pending">Pending (unpaid)</option><option value="expired">Expired</option></select></div>
+            </div>
+            <div class="grid2">
+              <div><label for="dueDate">Due / renewal date</label><input type="date" id="dueDate"></div>
+              <div><label for="startDate">Start date</label><input type="date" id="startDate"></div>
+            </div>
+            <label for="notes">Notes (visible to the customer)</label>
             <textarea id="notes"></textarea>
             <button type="submit" class="btn">Add service</button>
             <div class="msg" id="formMsg"></div>
@@ -253,9 +402,10 @@
 
     <!-- ===== CLIENT SERVICE REQUEST ===== -->
     <div class="panel-view" id="view-csr">
-      <h1>Client Service Requests</h1>
+      <h1>Client Requests</h1>
       <div class="panel">
-        <p class="note">These come straight from the "Request this quote" button on the calculator — reach out via WhatsApp or email, then mark the status once handled.</p>
+        <p class="note">Requests sent from clients' carts. Move each one along the pipeline, keep private notes, and turn a signed request into services with one click.</p>
+        <div class="chips" id="csrStages"></div>
         <div id="csrList"></div>
       </div>
     </div>
@@ -289,6 +439,8 @@
   </main>
 </div>
 
+<div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalBox"></div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient(
@@ -316,6 +468,7 @@ document.querySelectorAll(".side-nav button").forEach((btn) => {
     btn.classList.add("active");
     document.getElementById("view-" + btn.dataset.view).classList.add("active");
     document.getElementById("sidebarEl").classList.remove("open");
+    if (typeof onViewShown === "function") onViewShown(btn.dataset.view);
   });
 });
 
@@ -379,23 +532,6 @@ async function fetchFullProfile(id) {
   return data;
 }
 
-wireSearch("infoSearch", "infoResults", async (customer) => {
-  const full = await fetchFullProfile(customer.id);
-  const { data: pkgs } = await sb.from("customer_packages").select("*").eq("user_id", full.id);
-  const unpaid = (pkgs || []).filter((p) => p.status === "pending");
-  const active = (pkgs || []).filter((p) => p.status !== "expired");
-
-  document.getElementById("infoDisplay").innerHTML = `
-    <div class="info-row"><span>CUC ID</span><span>${esc(full.cuc_id) || "—"}</span></div>
-    <div class="info-row"><span>Name</span><span>${esc(full.full_name) || "—"}</span></div>
-    <div class="info-row"><span>Contact email</span><span>${esc(full.contact_email) || "—"}</span></div>
-    <div class="info-row"><span>WhatsApp / phone</span><span>${esc(full.phone) || "—"}</span></div>
-    <div class="info-row"><span>Account created</span><span>${full.created_at ? new Date(full.created_at).toLocaleDateString() : "—"}</span></div>
-    <div class="info-row"><span>Active services</span><span>${active.length === 0 ? "None" : esc(active.map((p) => p.service_name).join(", "))}</span></div>
-    ${unpaid.length > 0 ? `<div class="alert-box">⚠ Payment pending for: ${esc(unpaid.map((p) => p.service_name).join(", "))}</div>` : ""}
-  `;
-});
-
 async function loadCustomerTable() {
   const { data } = await sb.from("profiles").select("cuc_id, full_name, contact_email, phone, created_at").eq("is_admin", false).eq("issued", true).order("cuc_id");
   const body = document.getElementById("customerTableBody");
@@ -449,39 +585,47 @@ async function loadCurrentServices() {
 
 window.removeService = async function (id) {
   if (!confirm("Remove this service from the customer?")) return;
+  const _pk = (typeof DB !== "undefined" ? DB.packages : []).find((x) => x.id === id);
   await sb.from("customer_packages").delete().eq("id", id);
+  logActivity("service_removed", _pk?.service_name || "Service", assignSelected?.cuc_id || "");
   loadCurrentServices();
+  refreshData();
 };
 
 document.getElementById("pkgForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = document.getElementById("formMsg");
   msg.className = "msg";
-  if (!assignSelected) {
-    msg.className = "msg err";
-    msg.textContent = "Search and select a customer first.";
-    return;
-  }
+  if (!assignSelected) { msg.className = "msg err"; msg.textContent = "Search and select a customer first."; return; }
+  const sel = document.getElementById("serviceName").value;
+  const cat = DB.catalog.find((x) => x.id === sel);
+  const name = sel === "__custom__" ? document.getElementById("customName").value.trim() : cat?.label;
+  if (!name) { msg.className = "msg err"; msg.textContent = "Enter a service name."; return; }
+  const rec = Number(document.getElementById("recurringAmt").value) || 0;
+  const cycle = document.getElementById("billingCycle").value || null;
+  if (rec > 0 && !cycle) { msg.className = "msg err"; msg.textContent = "Choose a billing cycle for the recurring amount."; return; }
   const payload = {
     user_id: assignSelected.id,
-    service_name: document.getElementById("serviceName").value,
+    service_name: name,
     plan_price: document.getElementById("planPrice").value || null,
     status: document.getElementById("status").value,
     start_date: document.getElementById("startDate").value || null,
     due_date: document.getElementById("dueDate").value || null,
     notes: document.getElementById("notes").value || null,
+    amount_inr: Number(document.getElementById("amountDue").value) || 0,
+    recurring_inr: rec,
+    billing_cycle: cycle,
     updated_at: new Date().toISOString(),
   };
   const { error } = await sb.from("customer_packages").insert(payload);
-  if (error) {
-    msg.className = "msg err";
-    msg.textContent = error.message;
-    return;
-  }
+  if (error) { msg.className = "msg err"; msg.textContent = error.message; return; }
   msg.className = "msg ok";
   msg.textContent = "Service added.";
   document.getElementById("pkgForm").reset();
+  fillServiceSelect();
+  logActivity("service_assigned", name, assignSelected.cuc_id || "");
   loadCurrentServices();
+  refreshData();
 });
 
 // ---------- NOTIFICATIONS ----------
@@ -530,6 +674,7 @@ document.getElementById("sendNotifBtn").addEventListener("click", async () => {
   }
   msg.className = "msg ok";
   msg.textContent = "Notification sent.";
+  logActivity("notification_sent", target === "all" ? "Everyone" : (notifSelected?.cuc_id || ""), message.slice(0, 80));
   document.getElementById("notifMessage").value = "";
   clearNotifSelection();
   loadNotifLog();
@@ -546,60 +691,6 @@ async function loadNotifLog() {
 }
 
 // ---------- CLIENT SERVICE REQUESTS ----------
-async function loadCsr() {
-  const { data } = await sb.from("service_requests").select("*").order("created_at", { ascending: false });
-  const list = data || [];
-  const newCount = list.filter((r) => r.status === "new").length;
-  const badge = document.getElementById("csrBadge");
-  if (newCount > 0) {
-    badge.style.display = "inline-flex";
-    badge.textContent = newCount;
-  } else {
-    badge.style.display = "none";
-  }
-
-  const container = document.getElementById("csrList");
-  if (list.length === 0) {
-    container.innerHTML = `<p style="color:var(--ivory-faint);font-size:13.5px">No requests yet.</p>`;
-    return;
-  }
-  container.innerHTML = list
-    .map(
-      (r) => `
-    <div class="csr-card">
-      <div class="csr-top">
-        <div>
-          <h3>${esc(r.name) || "—"}</h3>
-          <div class="csr-contact">
-            ${r.whatsapp ? `<a href="https://wa.me/${esc(r.whatsapp.replace(/\D/g, ""))}" target="_blank">WhatsApp: ${esc(r.whatsapp)}</a>` : ""}
-            ${r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}
-          </div>
-          <div class="csr-plan">${esc(r.plan_summary)}</div>
-          ${r.referral_code ? `<span class="csr-referral">✓ Referral ${esc(r.referral_code)} — 15% off applied</span>` : ""}
-        </div>
-        <div class="csr-price">${esc(r.estimate_onetime)}<br><span style="font-size:12.5px;color:var(--ivory-dim)">${esc(r.estimate_monthly)}</span></div>
-      </div>
-      ${r.message ? `<div class="csr-msg">"${esc(r.message)}"</div>` : ""}
-      <div class="csr-foot">
-        <span class="csr-when">${new Date(r.created_at).toLocaleString()}</span>
-        <select class="csr-status-select" data-id="${r.id}">
-          <option value="new" ${r.status === "new" ? "selected" : ""}>New</option>
-          <option value="contacted" ${r.status === "contacted" ? "selected" : ""}>Contacted</option>
-          <option value="closed" ${r.status === "closed" ? "selected" : ""}>Closed</option>
-        </select>
-      </div>
-    </div>`
-    )
-    .join("");
-
-  container.querySelectorAll(".csr-status-select").forEach((sel) => {
-    sel.addEventListener("change", async () => {
-      await sb.from("service_requests").update({ status: sel.value }).eq("id", sel.dataset.id);
-      loadCsr();
-    });
-  });
-}
-
 // ---------- auth gate ----------
 (async () => {
   const { data: { session: s } } = await sb.auth.getSession();
@@ -615,7 +706,491 @@ async function loadCsr() {
   loadCsr();
   loadCustomerTable();
   loadCredentials();
+  refreshData();
 })();
+
+
+// ======================= ADMIN SUITE =======================
+const DB = { clients: [], packages: [], payments: [], requests: [], catalog: [], activity: [] };
+const inr = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+const fmtDate = (d) => (d ? new Date(d).toLocaleDateString() : "—");
+const STAGES = [["new", "New"], ["contacted", "Contacted"], ["meeting", "Meeting booked"], ["signed", "Contract signed"], ["prototype", "Prototype delivered"], ["live", "Live"], ["closed", "Closed / lost"]];
+const stageLabel = (k) => (STAGES.find((s) => s[0] === k) || [k, k])[1];
+const ACTION_LABELS = {
+  client_created: "Client created", password_reset: "Password reset", client_deleted: "Client deleted", payment: "Payment recorded",
+  stage_changed: "Request stage changed", services_created: "Services created from request", service_assigned: "Service assigned",
+  service_removed: "Service removed", billing_edited: "Billing edited", notification_sent: "Notification sent",
+  price_updated: "Price updated", service_added: "Catalog service added", note_saved: "Client note saved", request_note: "Request note saved",
+};
+
+function goView(name) {
+  const b = document.querySelector(`.side-nav button[data-view="${name}"]`);
+  if (b) b.click();
+}
+async function logActivity(action, target, detail) {
+  const { error } = await sb.from("admin_activity").insert({ actor_id: session?.user?.id, action, target: target || null, detail: detail || null });
+  if (error) console.error("activity log failed", error.message);
+}
+function daysUntil(d) {
+  if (!d) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((new Date(d + "T00:00:00") - t) / 86400000);
+}
+function pkgState(p) {
+  if (p.status === "expired") return "expired";
+  if (p.status === "pending") return "pending";
+  const d = daysUntil(p.due_date);
+  if (d !== null && d < 0) return "overdue";
+  if (d !== null && d <= 7) return "soon";
+  return "ok";
+}
+const STATE_LABEL = { pending: "Awaiting payment", overdue: "Overdue", soon: "Due soon", ok: "Active", expired: "Expired" };
+function clientLabel(uid) {
+  if (session && uid === session.user.id) return "Admin";
+  const c = DB.clients.find((x) => x.id === uid);
+  return c ? `${c.full_name || "—"} (${c.cuc_id || "—"})` : "Removed client";
+}
+function dueText(d) {
+  const n = daysUntil(d);
+  if (n === null) return "—";
+  const rel = n < 0 ? `${-n}d overdue` : n === 0 ? "today" : `in ${n}d`;
+  return `${fmtDate(d)} · ${rel}`;
+}
+
+// ---------- shared modal ----------
+function openModal({ title, intro, fields, submitLabel, onSubmit }) {
+  const ov = document.getElementById("modalOverlay");
+  const box = document.getElementById("modalBox");
+  const fieldHtml = fields.map((f) => {
+    const id = "mf_" + f.id;
+    if (f.type === "select") {
+      return `<label for="${id}">${esc(f.label)}</label><select id="${id}">${f.options.map((o) => `<option value="${esc(o[0])}" ${String(o[0]) === String(f.value) ? "selected" : ""}>${esc(o[1])}</option>`).join("")}</select>`;
+    }
+    if (f.type === "textarea") return `<label for="${id}">${esc(f.label)}</label><textarea id="${id}">${esc(f.value || "")}</textarea>`;
+    return `<label for="${id}">${esc(f.label)}</label><input id="${id}" type="${f.type || "text"}" value="${esc(f.value ?? "")}" ${f.min !== undefined ? `min="${f.min}"` : ""} ${f.type === "number" ? 'step="any"' : ""} ${f.required ? "required" : ""}>`;
+  }).join("");
+  box.innerHTML = `<h3>${esc(title)}</h3>${intro ? `<p class="note" style="margin-bottom:6px">${esc(intro)}</p>` : ""}
+    <form id="modalForm" autocomplete="off">${fieldHtml}<div class="msg" id="modalMsg"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-cancel" id="modalCancel">Cancel</button><button type="submit" class="btn" id="modalSubmit">${esc(submitLabel || "Save")}</button></div></form>`;
+  ov.classList.add("open");
+  const close = () => ov.classList.remove("open");
+  box.querySelector("#modalCancel").onclick = close;
+  ov.onclick = (e) => { if (e.target === ov) close(); };
+  box.querySelector("#modalForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const vals = {};
+    fields.forEach((f) => (vals[f.id] = box.querySelector("#mf_" + f.id).value));
+    const btn = box.querySelector("#modalSubmit");
+    btn.disabled = true;
+    const err = await onSubmit(vals);
+    btn.disabled = false;
+    if (err) { const m = box.querySelector("#modalMsg"); m.className = "msg err"; m.textContent = err; } else close();
+  };
+}
+
+// ---------- data ----------
+async function refreshData() {
+  const [c, p, pay, r, cat, act] = await Promise.all([
+    sb.from("profiles").select("id, cuc_id, full_name, contact_email, phone, created_at").eq("is_admin", false).eq("issued", true).order("cuc_id"),
+    sb.from("customer_packages").select("*"),
+    sb.from("payments").select("*").order("paid_on", { ascending: false }),
+    sb.from("service_requests").select("*").order("created_at", { ascending: false }),
+    sb.from("services_catalog").select("*").order("sort"),
+    sb.from("admin_activity").select("*, profiles(cuc_id)").order("created_at", { ascending: false }).limit(300),
+  ]);
+  DB.clients = c.data || []; DB.packages = p.data || []; DB.payments = pay.data || [];
+  DB.requests = r.data || []; DB.catalog = cat.data || []; DB.activity = act.data || [];
+  renderAll();
+}
+function renderAll() {
+  renderOverview(); renderMoney(); renderReferrals(); renderPrices(); renderActivity(); renderCsr(); fillServiceSelect();
+}
+const VIEW_RENDERERS = { overview: renderOverview, money: renderMoney, referrals: renderReferrals, prices: renderPrices, activity: renderActivity, csr: renderCsr };
+function onViewShown(name) { if (["overview", "money", "referrals", "prices", "activity", "csr"].includes(name)) refreshData(); }
+
+// ---------- OVERVIEW ----------
+function renderOverview() {
+  const states = DB.packages.map((p) => ({ p, s: pkgState(p) }));
+  const by = (k) => states.filter((x) => x.s === k);
+  const sum = (arr) => arr.reduce((t, x) => t + Number(x.p.amount_inr || 0), 0);
+  const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+  const collectedMonth = DB.payments.filter((x) => new Date(x.paid_on) >= monthStart).reduce((t, x) => t + Number(x.amount_inr), 0);
+  const collectedAll = DB.payments.reduce((t, x) => t + Number(x.amount_inr), 0);
+  const newReq = DB.requests.filter((r) => r.status === "new").length;
+  const openPipe = DB.requests.filter((r) => !["live", "closed"].includes(r.status)).length;
+  const card = (k, v, s, goto, bad) => `<button type="button" class="stat ${bad ? "bad" : ""}" data-goto="${goto}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></button>`;
+  document.getElementById("ovStats").innerHTML = [
+    card("Clients", DB.clients.length, "with a login", "creds"),
+    card("Active services", DB.packages.filter((p) => p.status === "active").length, `${DB.packages.length} in total`, "money"),
+    card("Awaiting payment", inr(sum(by("pending"))), `${by("pending").length} service(s)`, "money", by("pending").length > 0),
+    card("Overdue", inr(sum(by("overdue"))), `${by("overdue").length} service(s)`, "money", by("overdue").length > 0),
+    card("Due in 7 days", inr(sum(by("soon"))), `${by("soon").length} service(s)`, "money"),
+    card("Collected this month", inr(collectedMonth), "payments recorded", "money"),
+    card("Collected all-time", inr(collectedAll), `${DB.payments.length} payment(s)`, "money"),
+    card("New requests", newReq, "not yet contacted", "csr", newReq > 0),
+    card("In pipeline", openPipe, "requests in progress", "csr"),
+  ].join("");
+
+  const watch = states.filter((x) => ["pending", "overdue", "soon"].includes(x.s) || (x.s === "ok" && daysUntil(x.p.due_date) !== null && daysUntil(x.p.due_date) <= 30))
+    .sort((a, b) => (a.p.due_date || "9999") < (b.p.due_date || "9999") ? -1 : 1).slice(0, 8);
+  document.getElementById("ovDue").innerHTML = watch.length === 0 ? `<div class="empty">Nothing needs attention right now. 🎉</div>` : watch.map((x) =>
+    `<div class="row"><div>${esc(clientLabel(x.p.user_id))}<small>${esc(x.p.service_name)} · ${esc(dueText(x.p.due_date))}</small></div><div style="text-align:right"><span class="pill ${x.s}">${STATE_LABEL[x.s]}</span><small>${Number(x.p.amount_inr) > 0 ? inr(x.p.amount_inr) : ""}</small></div></div>`).join("");
+
+  document.getElementById("ovReqs").innerHTML = DB.requests.length === 0 ? `<div class="empty">No requests yet.</div>` : DB.requests.slice(0, 5).map((r) =>
+    `<div class="row"><div>${esc(r.name) || "—"}<small>${esc((r.plan_summary || "").slice(0, 70))}</small></div><div style="text-align:right"><span class="pill ${r.status === "new" ? "pending" : "soon"}">${esc(stageLabel(r.status))}</span><small>${esc(r.estimate_onetime || "")}</small></div></div>`).join("");
+}
+document.getElementById("ovStats").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-goto]");
+  if (b) goView(b.dataset.goto);
+});
+document.getElementById("ovRemind").addEventListener("click", async () => {
+  const m = document.getElementById("ovMsg");
+  m.className = "msg"; m.textContent = "Sending…";
+  const { data, error } = await sb.rpc("send_renewal_reminders");
+  if (error) { m.className = "msg err"; m.textContent = error.message; return; }
+  m.className = "msg ok"; m.textContent = data === 0 ? "No reminders needed right now." : `${data} reminder(s) sent to clients.`;
+  if (data > 0) logActivity("notification_sent", "Renewal reminders", `${data} sent`);
+});
+
+// ---------- PAYMENTS & RENEWALS ----------
+let moneyFilter = "all";
+function renderMoney() {
+  const rows = DB.packages.map((p) => ({ p, s: pkgState(p) }));
+  const counts = { all: rows.length, pending: 0, overdue: 0, soon: 0, ok: 0 };
+  rows.forEach((x) => { if (counts[x.s] !== undefined) counts[x.s]++; });
+  const f = [["all", "All"], ["pending", "Awaiting payment"], ["overdue", "Overdue"], ["soon", "Due in 7 days"], ["ok", "Up to date"]];
+  document.getElementById("moneyFilters").innerHTML = f.map(([k, l]) => `<button type="button" class="chip ${moneyFilter === k ? "active" : ""}" data-f="${k}">${l}<span class="n">${counts[k]}</span></button>`).join("");
+  const shown = rows.filter((x) => moneyFilter === "all" || x.s === moneyFilter)
+    .sort((a, b) => (a.p.due_date || "9999") < (b.p.due_date || "9999") ? -1 : 1);
+  document.getElementById("moneyBody").innerHTML = shown.length === 0 ? `<tr><td colspan="7" style="color:var(--ivory-faint)">Nothing here.</td></tr>` : shown.map(({ p, s }) => `<tr data-id="${esc(p.id)}">
+    <td>${esc(clientLabel(p.user_id))}</td><td>${esc(p.service_name)}</td><td style="white-space:nowrap">${esc(dueText(p.due_date))}</td>
+    <td>${Number(p.amount_inr) > 0 ? inr(p.amount_inr) : "—"}${Number(p.recurring_inr) > 0 ? `<br><small style="color:var(--ivory-faint)">then ${inr(p.recurring_inr)}/${p.billing_cycle === "yearly" ? "yr" : "mo"}</small>` : ""}</td>
+    <td>${inr(p.paid_total)}</td><td><span class="pill ${s}">${STATE_LABEL[s]}</span></td>
+    <td><div class="cred-actions"><button class="rowbtn" data-act="paid">Mark paid</button><button class="rowbtn" data-act="edit">Edit</button></div></td></tr>`).join("");
+  const badge = document.getElementById("moneyBadge");
+  const attention = counts.pending + counts.overdue;
+  badge.style.display = attention > 0 ? "inline-flex" : "none"; badge.textContent = attention;
+  document.getElementById("payBody").innerHTML = DB.payments.length === 0 ? `<tr><td colspan="5" style="color:var(--ivory-faint)">No payments recorded yet.</td></tr>` : DB.payments.slice(0, 40).map((x) =>
+    `<tr><td>${fmtDate(x.paid_on)}</td><td>${esc(clientLabel(x.user_id))}</td><td>${esc(x.service_name)}</td><td>${inr(x.amount_inr)}</td><td style="color:var(--ivory-faint)">${esc(x.note) || ""}</td></tr>`).join("");
+}
+document.getElementById("moneyFilters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]");
+  if (b) { moneyFilter = b.dataset.f; renderMoney(); }
+});
+document.getElementById("moneyBody").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const p = DB.packages.find((x) => x.id === btn.closest("tr").dataset.id);
+  if (!p) return;
+  if (btn.dataset.act === "paid") {
+    openModal({
+      title: `Mark paid — ${p.service_name}`, intro: `${clientLabel(p.user_id)}. Recurring services move to their next due date automatically, and the client is notified.`,
+      submitLabel: "Record payment",
+      fields: [{ id: "amount", label: "Amount received (₹)", type: "number", min: 1, required: true, value: Number(p.amount_inr) || Number(p.recurring_inr) || "" }, { id: "note", label: "Note (e.g. UPI ref, optional)", value: "" }],
+      onSubmit: async (v) => {
+        const amt = Number(v.amount);
+        if (!(amt > 0)) return "Enter an amount greater than zero.";
+        const { error } = await sb.rpc("admin_mark_paid", { p_package: p.id, p_amount: amt, p_note: v.note || null });
+        if (error) return error.message;
+        await refreshData();
+        return null;
+      },
+    });
+  } else {
+    openModal({
+      title: `Edit billing — ${p.service_name}`, intro: clientLabel(p.user_id), submitLabel: "Save",
+      fields: [
+        { id: "amount", label: "Amount due now (₹)", type: "number", min: 0, value: Number(p.amount_inr) || 0 },
+        { id: "recurring", label: "Recurring amount (₹) — charged each cycle after that", type: "number", min: 0, value: Number(p.recurring_inr) || 0 },
+        { id: "cycle", label: "Billing cycle", type: "select", value: p.billing_cycle || "", options: [["", "One-time (no renewal)"], ["monthly", "Monthly"], ["yearly", "Yearly"]] },
+        { id: "due", label: "Due date", type: "date", value: p.due_date || "" },
+        { id: "status", label: "Status", type: "select", value: p.status, options: [["active", "Active"], ["pending", "Pending (unpaid)"], ["expired", "Expired"]] },
+      ],
+      onSubmit: async (v) => {
+        const rec = Number(v.recurring) || 0;
+        if (rec > 0 && !v.cycle) return "Choose a billing cycle for a recurring amount.";
+        const { error } = await sb.from("customer_packages").update({
+          amount_inr: Number(v.amount) || 0, recurring_inr: rec, billing_cycle: v.cycle || null,
+          due_date: v.due || null, status: v.status, updated_at: new Date().toISOString(),
+        }).eq("id", p.id);
+        if (error) return error.message;
+        await logActivity("billing_edited", p.service_name, clientLabel(p.user_id));
+        await refreshData();
+        return null;
+      },
+    });
+  }
+});
+
+// ---------- REFERRALS ----------
+function renderReferrals() {
+  const by = {};
+  DB.requests.filter((r) => r.referral_code).forEach((r) => {
+    const o = (by[r.referral_code] = by[r.referral_code] || { code: r.referral_code, reqs: 0, conv: 0, quoted: 0, ids: new Set() });
+    o.reqs++; if (r.converted_at) o.conv++;
+    o.quoted += Number(r.est_onetime_inr ?? parseInt(String(r.estimate_onetime || "").replace(/\D/g, ""), 10)) || 0;
+    o.ids.add(r.id);
+  });
+  const rows = Object.values(by);
+  rows.forEach((o) => {
+    const pkgIds = new Set(DB.packages.filter((p) => o.ids.has(p.source_request_id)).map((p) => p.id));
+    o.collected = DB.payments.filter((x) => pkgIds.has(x.package_id)).reduce((t, x) => t + Number(x.amount_inr), 0);
+  });
+  document.getElementById("refBody").innerHTML = rows.length === 0 ? `<tr><td colspan="5" style="color:var(--ivory-faint)">No referral codes used yet.</td></tr>` : rows.map((o) =>
+    `<tr><td class="cred-mono">${esc(o.code)}</td><td>${o.reqs}</td><td>${o.conv}</td><td>${inr(o.quoted)}</td><td>${inr(o.collected)}</td></tr>`).join("");
+}
+
+// ---------- ACTIVITY LOG ----------
+function renderActivity() {
+  document.getElementById("activityBody").innerHTML = DB.activity.length === 0 ? `<tr><td colspan="5" style="color:var(--ivory-faint)">Nothing logged yet.</td></tr>` : DB.activity.map((a) =>
+    `<tr><td style="white-space:nowrap">${new Date(a.created_at).toLocaleString()}</td><td>${esc(a.profiles?.cuc_id) || "—"}</td><td>${esc(ACTION_LABELS[a.action] || a.action)}</td><td>${esc(a.target) || "—"}</td><td style="color:var(--ivory-faint)">${esc(a.detail) || ""}</td></tr>`).join("");
+}
+
+// ---------- SERVICES & PRICES ----------
+function renderPrices() {
+  document.getElementById("priceBody").innerHTML = DB.catalog.map((r) => `<tr data-id="${esc(r.id)}">
+    <td><input type="text" data-k="label" value="${esc(r.label)}" style="min-width:190px"><div style="font-size:11px;color:var(--ivory-faint);margin-top:3px">${esc(r.id)} · ${esc(r.kind)}</div></td>
+    <td><input type="number" min="0" data-k="onetime_inr" value="${Number(r.onetime_inr)}"></td>
+    <td><input type="number" min="0" data-k="monthly_inr" value="${Number(r.monthly_inr)}"></td>
+    <td><input type="number" min="0" data-k="yearly_inr" value="${Number(r.yearly_inr)}"></td>
+    <td><input type="checkbox" data-k="active" ${r.active ? "checked" : ""} style="width:auto"></td>
+    <td><button class="rowbtn" data-act="save">Save</button></td></tr>`).join("");
+}
+document.getElementById("priceBody").addEventListener("click", async (e) => {
+  const btn = e.target.closest('button[data-act="save"]');
+  if (!btn) return;
+  const tr = btn.closest("tr");
+  const get = (k) => tr.querySelector(`[data-k="${k}"]`);
+  const label = get("label").value.trim();
+  const msg = document.getElementById("priceMsg");
+  msg.className = "msg";
+  if (!label) { msg.className = "msg err"; msg.textContent = "Name can't be empty."; return; }
+  const patch = {
+    label, onetime_inr: Math.max(0, Number(get("onetime_inr").value) || 0), monthly_inr: Math.max(0, Number(get("monthly_inr").value) || 0),
+    yearly_inr: Math.max(0, Number(get("yearly_inr").value) || 0), active: get("active").checked, updated_at: new Date().toISOString(),
+  };
+  btn.disabled = true;
+  const { error } = await sb.from("services_catalog").update(patch).eq("id", tr.dataset.id);
+  btn.disabled = false;
+  if (error) { msg.className = "msg err"; msg.textContent = error.message; return; }
+  msg.className = "msg ok"; msg.textContent = `Saved “${label}”. It's live on the website now.`;
+  await logActivity("price_updated", label, `₹${patch.onetime_inr} / ${patch.monthly_inr} mo / ${patch.yearly_inr} yr${patch.active ? "" : " (hidden)"}`);
+  refreshData();
+});
+document.getElementById("newSvcForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("nsMsg");
+  msg.className = "msg";
+  const id = document.getElementById("nsId").value.trim().toLowerCase();
+  if (!/^[a-z0-9_-]+$/.test(id)) { msg.className = "msg err"; msg.textContent = "ID can only use letters, numbers, - and _."; return; }
+  const row = {
+    id, kind: "addon", label: document.getElementById("nsLabel").value.trim(),
+    onetime_inr: Math.max(0, Number(document.getElementById("nsOne").value) || 0), monthly_inr: Math.max(0, Number(document.getElementById("nsMon").value) || 0),
+    yearly_inr: Math.max(0, Number(document.getElementById("nsYr").value) || 0), icon: document.getElementById("nsIcon").value.trim() || "✦",
+    note: document.getElementById("nsNote").value.trim() || null, active: true, sort: 100 + DB.catalog.length,
+  };
+  const { error } = await sb.from("services_catalog").insert(row);
+  if (error) { msg.className = "msg err"; msg.textContent = error.code === "23505" ? "That ID already exists." : error.message; return; }
+  msg.className = "msg ok"; msg.textContent = "Service added — it now appears in the add-ons on your site.";
+  document.getElementById("newSvcForm").reset();
+  await logActivity("service_added", row.label, id);
+  refreshData();
+});
+
+// ---------- service picker on "Services Assignment" ----------
+function catalogPriceText(r) {
+  return [Number(r.onetime_inr) > 0 ? inr(r.onetime_inr) : null, Number(r.monthly_inr) > 0 ? inr(r.monthly_inr) + "/mo" : null, Number(r.yearly_inr) > 0 ? inr(r.yearly_inr) + "/yr" : null].filter(Boolean).join(" + ");
+}
+function fillServiceSelect() {
+  const sel = document.getElementById("serviceName");
+  const keep = sel.value;
+  sel.innerHTML = DB.catalog.map((r) => `<option value="${esc(r.id)}">${esc(r.label)}</option>`).join("") + `<option value="__custom__">Custom service…</option>`;
+  if (keep) sel.value = keep;
+  applyServiceDefaults();
+}
+function applyServiceDefaults() {
+  const sel = document.getElementById("serviceName");
+  const custom = sel.value === "__custom__";
+  document.getElementById("customNameWrap").style.display = custom ? "block" : "none";
+  const r = DB.catalog.find((x) => x.id === sel.value);
+  if (!r || custom) return;
+  const one = Number(r.onetime_inr) || 0, mon = Number(r.monthly_inr) || 0, yr = Number(r.yearly_inr) || 0;
+  document.getElementById("planPrice").value = catalogPriceText(r);
+  document.getElementById("amountDue").value = one > 0 ? one : mon > 0 ? mon : yr;
+  document.getElementById("recurringAmt").value = mon > 0 ? mon : yr > 0 ? yr : 0;
+  document.getElementById("billingCycle").value = mon > 0 ? "monthly" : yr > 0 ? "yearly" : "";
+}
+document.getElementById("serviceName").addEventListener("change", applyServiceDefaults);
+
+// ---------- REQUEST PIPELINE ----------
+let csrFilter = "all";
+function renderCsr() {
+  const list = DB.requests;
+  const counts = { all: list.length };
+  STAGES.forEach(([k]) => (counts[k] = list.filter((r) => r.status === k).length));
+  const newCount = counts.new || 0;
+  const badge = document.getElementById("csrBadge");
+  badge.style.display = newCount > 0 ? "inline-flex" : "none"; badge.textContent = newCount;
+  document.getElementById("csrStages").innerHTML = [["all", "All"], ...STAGES].map(([k, l]) => `<button type="button" class="chip ${csrFilter === k ? "active" : ""}" data-s="${k}">${l}<span class="n">${counts[k] ?? 0}</span></button>`).join("");
+  const container = document.getElementById("csrList");
+  const shown = list.filter((r) => csrFilter === "all" || r.status === csrFilter);
+  if (shown.length === 0) { container.innerHTML = `<p style="color:var(--ivory-faint);font-size:13.5px">No requests here.</p>`; return; }
+  container.innerHTML = shown.map((r) => {
+    const idx = STAGES.findIndex((s) => s[0] === r.status);
+    const next = idx >= 0 && idx < 5 ? STAGES[idx + 1] : null;
+    const canConvert = r.user_id && Array.isArray(r.items) && r.items.length > 0 && !r.converted_at;
+    return `<div class="csr-card" data-id="${esc(r.id)}">
+      <div class="csr-top"><div>
+        <h3>${esc(r.name) || "—"}</h3>
+        <div class="csr-contact">
+          ${r.whatsapp ? `<a href="https://wa.me/${esc(String(r.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp: ${esc(r.whatsapp)}</a>` : ""}
+          ${r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}
+        </div>
+        <div class="csr-plan">${esc(r.plan_summary)}</div>
+        ${r.referral_code ? `<span class="csr-referral">✓ Referral ${esc(r.referral_code)} — 15% off applied</span>` : ""}
+      </div>
+      <div class="csr-price">${esc(r.estimate_onetime)}<br><span style="font-size:12.5px;color:var(--ivory-dim)">${esc(r.estimate_monthly)}</span></div></div>
+      ${r.message ? `<div class="csr-msg">"${esc(r.message)}"</div>` : ""}
+      <div class="csr-notes"><textarea data-notes placeholder="Private notes (never shown to the client)…">${esc(r.admin_notes || "")}</textarea></div>
+      <div class="csr-tools">
+        <select class="csr-status-select" data-stage>${STAGES.map(([k, l]) => `<option value="${k}" ${r.status === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+        ${next ? `<button type="button" class="rowbtn" data-act="next" data-to="${next[0]}">Move to “${next[1]}” →</button>` : ""}
+        <button type="button" class="rowbtn" data-act="savenote">Save note</button>
+        ${canConvert ? `<button type="button" class="rowbtn" data-act="convert">Create services from this request</button>` : ""}
+        ${r.converted_at ? `<span class="pill ok">✓ Services created</span>` : ""}
+        <span class="csr-when" style="margin-left:auto">${new Date(r.created_at).toLocaleString()}</span>
+      </div></div>`;
+  }).join("");
+}
+document.getElementById("csrStages").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-s]");
+  if (b) { csrFilter = b.dataset.s; renderCsr(); }
+});
+async function setStage(r, to) {
+  const { error } = await sb.from("service_requests").update({ status: to }).eq("id", r.id);
+  if (error) { alert(error.message); return; }
+  await logActivity("stage_changed", r.name || "Request", `→ ${stageLabel(to)}`);
+  await refreshData();
+}
+document.getElementById("csrList").addEventListener("change", async (e) => {
+  const sel = e.target.closest("[data-stage]");
+  if (!sel) return;
+  const r = DB.requests.find((x) => x.id === sel.closest(".csr-card").dataset.id);
+  if (r) setStage(r, sel.value);
+});
+document.getElementById("csrList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const card = btn.closest(".csr-card");
+  const r = DB.requests.find((x) => x.id === card.dataset.id);
+  if (!r) return;
+  if (btn.dataset.act === "next") return setStage(r, btn.dataset.to);
+  if (btn.dataset.act === "savenote") {
+    const notes = card.querySelector("[data-notes]").value.trim().slice(0, 2000);
+    const { error } = await sb.from("service_requests").update({ admin_notes: notes || null }).eq("id", r.id);
+    if (error) { alert(error.message); return; }
+    btn.textContent = "Saved ✓"; setTimeout(() => (btn.textContent = "Save note"), 1400);
+    r.admin_notes = notes;
+    return;
+  }
+  if (btn.dataset.act === "convert") {
+    if (!window.confirm(`Create ${r.items.length} service(s) for ${r.name || "this client"} from this request?\nThey'll appear as "awaiting payment" on the client's dashboard.`)) return;
+    btn.disabled = true;
+    const disc = r.referral_code ? 0.85 : 1;
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = r.items.map((it) => {
+      const one = Math.round((Number(it.onetime) || 0) * disc), mon = Math.round((Number(it.monthly) || 0) * disc), yr = Math.round((Number(it.yearly) || 0) * disc);
+      const recurring = mon > 0 ? mon : yr > 0 ? yr : 0;
+      return {
+        user_id: r.user_id, service_name: it.label, status: "pending", start_date: today, due_date: today,
+        plan_price: [one > 0 ? inr(one) : null, mon > 0 ? inr(mon) + "/mo" : null, yr > 0 ? inr(yr) + "/yr" : null].filter(Boolean).join(" + ") + (r.referral_code ? " (15% off)" : ""),
+        amount_inr: one > 0 ? one : recurring, recurring_inr: recurring, billing_cycle: mon > 0 ? "monthly" : yr > 0 ? "yearly" : null,
+        source_request_id: r.id, updated_at: new Date().toISOString(),
+      };
+    });
+    const { error } = await sb.from("customer_packages").insert(rows);
+    if (error) { btn.disabled = false; alert(error.message); return; }
+    const stageIdx = STAGES.findIndex((s) => s[0] === r.status);
+    await sb.from("service_requests").update({ converted_at: new Date().toISOString(), status: stageIdx < 3 ? "signed" : r.status }).eq("id", r.id);
+    await logActivity("services_created", r.name || "Request", rows.map((x) => x.service_name).join(", "));
+    await refreshData();
+  }
+});
+async function loadCsr() { await refreshData(); }
+
+// ---------- CLIENT NOTES + PAYMENT SUMMARY (Customer Information) ----------
+wireSearch("infoSearch", "infoResults", async (customer) => {
+  const full = await fetchFullProfile(customer.id);
+  const [{ data: pkgs }, { data: pays }, { data: note }] = await Promise.all([
+    sb.from("customer_packages").select("*").eq("user_id", full.id),
+    sb.from("payments").select("amount_inr").eq("user_id", full.id),
+    sb.from("client_notes").select("notes").eq("user_id", full.id).maybeSingle(),
+  ]);
+  const unpaid = (pkgs || []).filter((p) => p.status === "pending");
+  const active = (pkgs || []).filter((p) => p.status !== "expired");
+  const paid = (pays || []).reduce((t, x) => t + Number(x.amount_inr), 0);
+  const owed = (pkgs || []).filter((p) => ["pending", "overdue"].includes(pkgState(p))).reduce((t, p) => t + Number(p.amount_inr || 0), 0);
+  document.getElementById("infoDisplay").innerHTML = `
+    <div class="info-row"><span>CUC ID</span><span>${esc(full.cuc_id) || "—"}</span></div>
+    <div class="info-row"><span>Name</span><span>${esc(full.full_name) || "—"}</span></div>
+    <div class="info-row"><span>Contact email</span><span>${esc(full.contact_email) || "—"}</span></div>
+    <div class="info-row"><span>WhatsApp / phone</span><span>${esc(full.phone) || "—"}</span></div>
+    <div class="info-row"><span>Account created</span><span>${full.created_at ? new Date(full.created_at).toLocaleDateString() : "—"}</span></div>
+    <div class="info-row"><span>Active services</span><span>${active.length === 0 ? "None" : esc(active.map((p) => p.service_name).join(", "))}</span></div>
+    <div class="info-row"><span>Paid to date</span><span>${inr(paid)}</span></div>
+    <div class="info-row"><span>Outstanding</span><span>${inr(owed)}</span></div>
+    ${unpaid.length > 0 ? `<div class="alert-box">⚠ Payment pending for: ${esc(unpaid.map((p) => p.service_name).join(", "))}</div>` : ""}
+    <div class="info-notes"><label for="infoNotes">Private notes about this client (never visible to them)</label>
+      <textarea id="infoNotes" maxlength="4000">${esc(note?.notes || "")}</textarea>
+      <button type="button" class="rowbtn" id="infoNotesSave" style="margin-top:8px">Save note</button> <span class="msg" id="infoNotesMsg"></span></div>`;
+  document.getElementById("infoNotesSave").addEventListener("click", async () => {
+    const m = document.getElementById("infoNotesMsg");
+    const { error } = await sb.from("client_notes").upsert({ user_id: full.id, notes: document.getElementById("infoNotes").value.trim(), updated_at: new Date().toISOString() });
+    m.className = error ? "msg err" : "msg ok"; m.textContent = error ? error.message : "Saved.";
+    if (!error) logActivity("note_saved", full.cuc_id, full.full_name || "");
+  });
+});
+
+// ---------- EXPORT & BACKUP ----------
+function toCSV(rows, cols) {
+  const q = (v) => { v = v === null || v === undefined ? "" : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  return [cols.join(","), ...rows.map((r) => cols.map((c) => q(r[c])).join(","))].join("\r\n");
+}
+function downloadFile(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+document.getElementById("view-backup").addEventListener("click", async (e) => {
+  const msg = document.getElementById("exportMsg");
+  const day = new Date().toISOString().slice(0, 10);
+  const ex = e.target.closest("[data-export]");
+  if (ex) {
+    await refreshData();
+    const k = ex.dataset.export;
+    const pkgRows = DB.packages.map((p) => ({ ...p, client: clientLabel(p.user_id) }));
+    const payRows = DB.payments.map((p) => ({ ...p, client: clientLabel(p.user_id) }));
+    const map = {
+      clients: [DB.clients, ["cuc_id", "full_name", "contact_email", "phone", "created_at"]],
+      services: [pkgRows, ["client", "service_name", "plan_price", "status", "start_date", "due_date", "amount_inr", "recurring_inr", "billing_cycle", "paid_total", "last_paid_at"]],
+      payments: [payRows, ["paid_on", "client", "service_name", "amount_inr", "note"]],
+      requests: [DB.requests, ["created_at", "name", "whatsapp", "email", "plan_summary", "estimate_onetime", "estimate_monthly", "referral_code", "status", "message", "admin_notes"]],
+      activity: [DB.activity.map((a) => ({ ...a, by: a.profiles?.cuc_id || "" })), ["created_at", "by", "action", "target", "detail"]],
+    };
+    const [rows, cols] = map[k];
+    downloadFile(`covara-${k}-${day}.csv`, "\ufeff" + toCSV(rows, cols), "text/csv;charset=utf-8");
+    msg.className = "msg ok"; msg.textContent = `Downloaded ${k}.`;
+    return;
+  }
+  if (e.target.id === "exportAll") {
+    await refreshData();
+    const { data: notes } = await sb.from("client_notes").select("*");
+    const backup = { exported_at: new Date().toISOString(), clients: DB.clients, services: DB.packages, payments: DB.payments, requests: DB.requests, catalog: DB.catalog, activity: DB.activity, client_notes: notes || [] };
+    downloadFile(`covara-backup-${day}.json`, JSON.stringify(backup, null, 2), "application/json");
+    msg.className = "msg ok"; msg.textContent = "Full backup downloaded. Keep it somewhere safe — it contains client details.";
+  }
+});
 
 
 // ---------- CLIENT CREDENTIALS ----------
